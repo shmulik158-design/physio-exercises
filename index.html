@@ -447,6 +447,7 @@
     /* The dose is the one thing that stands out on each row: bigger, bolder numbers; no boxes. */
     .p-exercise .p-dose{font-size:var(--p-text); font-weight:600; color:var(--ink); margin-bottom:6px;}
     .p-exercise .p-dose .num{font-size:var(--p-dose); font-weight:700; font-variant-numeric:tabular-nums;}
+    .p-exercise .p-freq{font-size:var(--p-text); color:var(--ink); margin:-3px 0 6px;}
     .p-exercise .p-notes{
       font-size:var(--p-text); color:var(--ink); margin-bottom:6px;
       padding-inline-start:8px; border-inline-start:2px solid rgba(30,43,41,.4);
@@ -637,6 +638,7 @@ const PRINT_STRINGS = {
     patient: name => `שם: ${name}`,
     therapist: name => `דף זה הופק ע״י: ${name}`,
     dose: (sets, reps) => `${sets} סטים × ${reps}`,
+    freq: f => `תדירות: ${f}`,
     footerCount: n => `${n} תרגילים`,
     footerBrand: "בונה דפי תרגילים",
     disclaimer: "התמונות להמחשה בלבד — יש לבצע את התרגיל לפי הנחיית הפיזיותרפיסט/ית בלבד.",
@@ -648,6 +650,7 @@ const PRINT_STRINGS = {
     patient: name => `Пациент: ${name}`,
     therapist: name => `Составил(а): ${name}`,
     dose: (sets, reps) => `${sets} подх. × ${reps}`,
+    freq: f => `Частота: ${f}`,
     disclaimer: "Изображения предназначены только для иллюстрации — выполняйте упражнение строго по указаниям вашего физиотерапевта.",
     footerCount: n => `Упражнений: ${n}`,
     footerBrand: "Конструктор упражнений",
@@ -698,6 +701,15 @@ function formatShortDate(iso){
 
 // Hebrew dosage vocabulary -> Russian, applied only when the therapist has EDITED the dosage
 // (an untouched dosage uses the curated default_reps_ru). Longest phrases first.
+// Frequency values are free text; the common ones have a fixed Russian wording, anything else prints as typed.
+const FREQ_RU = {
+  'פעם ביום': 'раз в день',
+  'יום כן יום לא': 'через день',
+  'פעמיים ביום': 'два раза в день',
+  'בוקר וערב': 'утром и вечером'
+};
+const translateFreqRu = f => FREQ_RU[(f || '').trim()] || f;
+
 const DOSE_TERMS_RU = [
   [/ביצוע בוקר וערב/g, 'Выполнять утром и вечером'],
   [/לכל רגל/g, 'на каждую ногу'],
@@ -1219,6 +1231,7 @@ function buildPrintSheet(){
         ${showNames ? `<h3>${tidy(exName)}</h3>` : ''}
         <div class="p-region">${regionLabels[ex.region]}</div>
         <div class="p-dose">${doseHtml(strings.dose(s.sets, reps))}</div>
+        ${ex.default_frequency ? `<div class="p-freq">${escapeHtml(strings.freq(lang === 'ru' ? translateFreqRu(ex.default_frequency) : ex.default_frequency))}</div>` : ''}
         ${notes ? `<div class="p-notes">${escapeHtml(tidy(notes))}</div>` : ''}
         <div class="p-instructions">${tidy(instructions)}</div>
       </div>

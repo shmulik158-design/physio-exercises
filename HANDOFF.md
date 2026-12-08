@@ -610,3 +610,32 @@ const str = v => (v === null || v === undefined ? '' : String(v)).trim();
 - **נוספו**: `cervical_levator_scapulae_stretch` (מתיחת שריר מרים-השכמה) ו-`knee_prone_passive_extension` (מתיחה פסיבית ליישור ברך - בשכיבה על הבטן; ציוד "כיסא / משטח מוגבה" = מיטה). המינון של השני (3 × 30-60 שניות) והניסוח "השוק בולטת מעבר לקצה המיטה" נקבעו לפי התמונה — **לאימות קליני**.
 
 - **נוספו (2026-12-04)**: `knee_extension_okc_band` (וריאציה של פשיטת ברך בשרשרת קינמטית פתוחה, עם גומיה — התמונה בשני פאנלים שמראים את תחילת התנועה וסופה, ללא חיתוך) ו-`knee_lunge_lateral` (וריאציה של לאנג'). סה"כ 105 תרגילים.
+
+## Update 2026-12-08 - external review round (Opus + Gemini)
+
+Decisions made with the user (physiotherapist), applied to the data:
+
+- **Uniform safety wording lives in each exercise text, not in the print template.** Stretches and mobility
+  exercises end with "לבצע בטווח נינוח וללא הופעת כאב חד, מבלי לעצור את הנשימה." (RU: "Выполняйте в комфортном
+  диапазоне, без появления резкой боли и не задерживая дыхание."). All other exercises that did not already
+  mention breathing end with "לבצע מבלי לעצור את הנשימה." Old phrasings ("ללא כאב", "ללא כאב משמעותי",
+  "בלי כאב") were replaced in place. Do not reintroduce "ללא כאב" (absolute no-pain framing was rejected).
+- **Floor wording:** lying exercises say "על הרצפה או על מיטה יציבה" (RU: "на пол или на устойчивую кровать").
+  Planks / side planks / Copenhagen are deliberately excluded (a bed is unstable for them).
+- **default_frequency** (optional field): stretches, holds (isometrics, planks, wall sit) and balance = "פעם ביום";
+  strength = "יום כן יום לא"; mobility exercises left empty (not decided). Two older values kept
+  ("בוקר וערב", "פעמיים ביום"). Printed on its own line under the dose ("תדירות: ..." / "Частота: ..."); RU wording comes from FREQ_RU in index.html (unknown values print as typed).
+- **New equipment value `cushion`** ("כרית / מגבת"): one_leg_balance_cushion, knee_band_aa_flx, sh_hbb_stretch.
+- **Regions:** sh_lower_trap_band, sh_middle_trap_band, shoulder_ywt moved from shoulder to thoracic (upper back).
+- **Rename:** sh_extension_dumbbell -> sh_abduction_dumbbell ("הרחקת כתף עם משקולת"), image renamed too
+  (the image and text always showed abduction).
+- **Deliberately unchanged (user decisions):** hip_er_sitting_stretch and hip_figure_4_stretch stay separate
+  (different target tissues); shoulder_stretch_passive stays in the sh_wall_slide_flexion bundle; strength doses stay
+  as ranges ("3x8-12", progression explained verbally); ankle_tandem_stance image (floor, no beam) is fine;
+  image/text mismatches for deadlift (2 dumbbells), serratus punch, assisted flexion are accepted.
+- Rows marked with a flag in the review CSVs (ankle_short_foot, hip_bird_dog, knee_quad_sets,
+  lumbar_jefferson_curls, pullups, knee_prone_passive_extension) await a user decision and were not touched.
+- Print fit (A4, normal size, Hebrew): 5 typical exercises = 1 page; 5 longest = 2 pages (pagination handled).
+
+- **Plain-language wording (user-approved):** "מנח" -> "תנוחה"; "קצה הטווח" -> "רחוק ככל הניתן" (or "הנקודה הרחוקה ביותר" where the sentence needs a noun); "שריר הארבע-ראשי" -> "קדמת הירך" in instruction text (the name of knee_quad_stretch keeps the clinical term).
+- Dropped for now by the user: a soft-ball grip exercise and a variant_type field.
