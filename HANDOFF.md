@@ -580,7 +580,7 @@ const str = v => (v === null || v === undefined ? '' : String(v)).trim();
 - **16 תרגילים** נוספו מתיקיית התמונות: הרחקת ירך עם מכשיר, פשיטה מותנית איזומטרית על ספסל פשיטת גב, סקוואט - לחיצת רגליים, מתיחת פיריפורמיס בישיבה, 2 הרמות אגן עם ספסל (עם/בלי מוט), 3 איזומטריות לצוואר (אגד), פשיטת ברך סופית עם גומייה, לט פולדאון עם גומייה + מתח במוט (אגד), עמידה על כרית שיווי משקל, הרמות עקבים ברגל אחת בקיר, לחיצת כתפיים עם גומייה, סטייה רדיאלית עם גומייה. חמישה מהם `gym`.
 - **אגדים חדשים/מורחבים**: הרמות אגן (+2 → 4 וריאציות), סקוואט (+לחיצת רגליים), הרחקת ירך עם גומייה (+מכשיר), מתיחת פיריפורמיס (+בישיבה), עמידה על רגל אחת (+כרית), הרמות עקבים (+קיר), כפיפת צוואר איזומטרית (+2), לט פולדאון (+מתח).
 - התמונות הומרו ל-PNG 512px (ללא הגדלה של קטנות: `overhead_press` 467×512, `radial_deviation` 512×473); המקורות גובו ב-OneDrive.
-- **תרגום רוסית הושלם** גם לארבעה תרגילים שנוספו בנפרד (`core_plank`, `hip_er_sitting_stretch`, `shoulder_supine_serratus_punch`, `shoulder_er_stertch`); ב-`shoulder_er_stertch` תוקנו מילה זרה ("Очень:") ומינון שחזר על הסטים.
+- **תרגום רוסית הושלם** גם לארבעה תרגילים שנוספו בנפרד (`core_plank`, `hip_er_sitting_stretch`, `shoulder_supine_serratus_punch`, `shoulder_er_stretch`); ב-`shoulder_er_stretch` תוקנו מילה זרה ("Очень:") ומינון שחזר על הסטים.
 
 - **אפשרות "הדפס גם את שמות התרגילים" (2026-11-25)**: תיבת סימון בפאנל "הדף הנוכחי", **כבויה כברירת מחדל** (השמות מושמטים בדף כברירת מחדל — ז'רגון מקצועי שמיותר למטופל). כשמסומנת, `<h3>` עם השם מודפס מעל תווית האזור, בשפת ההדפסה (ברוסית: `name_ru`, עם נפילה ל-`name_he`). הבחירה נשמרת ב-`localStorage` של כל דפדפן בנפרד (עם try/catch), כך שכל מטפל מקבל את ההעדפה שלו.
 
@@ -639,3 +639,10 @@ Decisions made with the user (physiotherapist), applied to the data:
 
 - **Plain-language wording (user-approved):** "מנח" -> "תנוחה"; "קצה הטווח" -> "רחוק ככל הניתן" (or "הנקודה הרחוקה ביותר" where the sentence needs a noun); "שריר הארבע-ראשי" -> "קדמת הירך" in instruction text (the name of knee_quad_stretch keeps the clinical term).
 - Dropped for now by the user: a soft-ball grip exercise and a variant_type field.
+
+## Update 2026-12-08 (later)
+
+- Mobility exercises: default_frequency "1-2 פעמים ביום" (RU "1–2 раза в день").
+- Previously flagged rows decided by the user: lumbar_jefferson_curls = 1 x 10-15 reps, once a day (no blanket weight/range limit; therapist responsibility); ankle_short_foot = 3 x 5-10 holds of 5 s, daily; hip_bird_dog = 1-2 x 10-15 per side, daily; pullups = frequency left empty on purpose; knee_prone_passive_extension = stretch dose 3-6 x 20-40 s, daily. knee_quad_sets dose is still undecided (evidence is only patient handouts: ~10 reps, 5-10 s holds, several times a day).
+- Cervical movement doses (cervical_flexion/extension/lateral_flexion/rotation, currently 3-6 x 20-40 s) are under review; no change made yet.
+- Spelling fixes need no approval (user rule): שנייה/השנייה, באוויר; id typo shoulder_er_stertch fixed to shoulder_er_stretch (image renamed).
