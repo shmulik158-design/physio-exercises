@@ -294,6 +294,10 @@
         <input id="f_name_ru" type="text" placeholder="ריק = יוצג בעברית בדף המודפס">
       </div>
       <div class="field">
+        <label for="f_freq">תדירות (אופציונלי)</label>
+        <input id="f_freq" type="text" placeholder="לדוגמה: פעמיים ביום">
+      </div>
+      <div class="field">
         <label for="f_reps_ru">חזרות או זמן (רוסית)</label>
         <input id="f_reps_ru" type="text" placeholder="לדוגמה: 10 повторений">
       </div>
@@ -517,7 +521,7 @@ function clearForm(){
   refreshVariantOptions(null, '');
   $('f_sets').value = '3'; $('f_reps').value = '10 חזרות';
   $('f_instructions').value = '';
-  $('f_name_ru').value = ''; $('f_reps_ru').value = ''; $('f_instructions_ru').value = '';
+  $('f_name_ru').value = ''; $('f_reps_ru').value = ''; $('f_freq').value = ''; $('f_instructions_ru').value = '';
   $('dropInner').textContent = 'גרור לכאן תמונה, או לחץ לבחירה';
   $('deleteBtn').style.display = 'none';
   $('lastEdited').style.display = 'none';
@@ -540,6 +544,7 @@ function loadForEdit(id){
   $('f_instructions').value = ex.instructions_he === 'TODO' ? '' : ex.instructions_he;
   $('f_name_ru').value = ex.name_ru || '';
   $('f_reps_ru').value = ex.default_reps_ru || '';
+  $('f_freq').value = ex.default_frequency || '';
   $('f_instructions_ru').value = ex.instructions_ru || '';
   $('dropInner').innerHTML = `<img src="/images/${ex.image_file}?t=${Date.now()}" alt=""><div>התמונה הנוכחית — גרור חדשה כדי להחליף</div>`;
   $('deleteBtn').style.display = '';
@@ -620,6 +625,7 @@ $('saveBtn').addEventListener('click', async ()=>{
     instructions_he: $('f_instructions').value,
     name_ru: $('f_name_ru').value.trim(),
     default_reps_ru: $('f_reps_ru').value.trim(),
+    default_frequency: $('f_freq').value.trim(),
     instructions_ru: $('f_instructions_ru').value,
     image_data: pendingImage
   };

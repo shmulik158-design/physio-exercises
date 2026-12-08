@@ -365,6 +365,9 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (variantOf) ex.variant_of = variantOf;
+      // Optional frequency (e.g. "פעמיים ביום"): empty clears it.
+      const freq = str(body.default_frequency);
+      if (freq) ex.default_frequency = freq;
 
       if (isNew) {
         list.push(ex);
@@ -373,6 +376,7 @@ const server = http.createServer(async (req, res) => {
         // by the form, so an empty value must clear it rather than keep the old one.
         const merged = { ...list[idx], ...ex };
         if (!variantOf) delete merged.variant_of;
+        if (!freq) delete merged.default_frequency;
         list[idx] = merged;
         // Renamed id: variants of this exercise must follow the new id.
         if (ex.id !== body.original_id) {
