@@ -720,7 +720,8 @@ const DOSE_TERMS_RU = [
   [/חזרות/g, 'повторений'],
   [/שניות/g, 'секунд'],
   [/דקות/g, 'минут'],
-  [/(^|\s)של(\s|$)/g, '$1по$2']
+  [/(^|\s)של(\s|$)/g, '$1по$2'],
+  [/(^|[\s(])או(?=[\s)])/g, '$1или']
 ];
 function translateDoseRu(text){
   return DOSE_TERMS_RU.reduce((t, [re, ru]) => t.replace(re, ru), text);
