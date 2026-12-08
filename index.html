@@ -304,11 +304,12 @@
   .dosage{
     display:grid; gap:var(--sp-2);
     grid-template-columns:76px 1fr;
-    grid-template-areas:"sets reps" "intensity intensity";
+    grid-template-areas:"sets reps" "freq freq" "intensity intensity";
   }
   .dosage .field{display:flex; flex-direction:column; gap:3px;}
   .dosage .field.field-sets{grid-area:sets;}
   .dosage .field.field-reps{grid-area:reps;}
+  .dosage .field.field-freq{grid-area:freq;}
   .dosage .field.field-intensity{grid-area:intensity;}
   .dosage .field label{
     font-family:'Roboto Mono',monospace; font-size:var(--text-2xs); color:var(--ink-soft);
@@ -541,7 +542,8 @@
       שם המטופל (לא נשמר, מוצג רק על הדף)
       <input id="patientName" type="text" placeholder="לא חובה">
     </label>
-    <div class="sheet-list" id="sheetList">
+    <datalist id="freqSuggestions"><option value="פעם ביום"><option value="1-2 פעמים ביום"><option value="פעמיים ביום"><option value="יום כן יום לא"><option value="3 פעמים בשבוע"></datalist>
+<div class="sheet-list" id="sheetList">
       <div class="sheet-empty">
         <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
           <rect x="7" y="5" width="18" height="24" rx="1.5"/>
@@ -706,6 +708,7 @@ const FREQ_RU = {
   'פעם ביום': 'раз в день',
   '1-2 פעמים ביום': '1–2 раза в день',
   'יום כן יום לא': 'через день',
+  '3 פעמים בשבוע': '3 раза в неделю',
   'פעמיים ביום': 'два раза в день',
   'בוקר וערב': 'утром и вечером'
 };
@@ -1020,6 +1023,7 @@ function addToSheet(ex){
   if (sheet.some(s=>s.ex.id===ex.id)) return;
   sheet.push({
     ex, sets: ex.default_sets, reps: ex.default_reps,
+    frequency: ex.default_frequency || "",
     intensity: ex.default_intensity_he || "",
     instructions: resolveDefaultInstructions(ex)
   });
@@ -1114,6 +1118,10 @@ function renderSheet(){
           <label>חזרות / זמן</label>
           <input type="text" class="reps-input" value="${s.reps}">
         </div>
+        <div class="field field-freq">
+          <label>תדירות <span class="hint">— לא חובה</span></label>
+          <input type="text" class="freq-input" list="freqSuggestions" value="${escapeAttr(s.frequency)}">
+        </div>
         <div class="field field-intensity">
           <label>הערות מטפל <span class="hint">— לא חובה</span></label>
           <input type="text" class="intensity-input" value="${s.intensity}">
@@ -1136,6 +1144,7 @@ function renderSheet(){
     `;
     row.querySelector('.sets-input').addEventListener('input', e=>{ s.sets = e.target.value; updateDocSummary(); });
     row.querySelector('.reps-input').addEventListener('input', e=>{ s.reps = e.target.value; updateDocSummary(); });
+    row.querySelector('.freq-input').addEventListener('input', e=> s.frequency = e.target.value);
     row.querySelector('.intensity-input').addEventListener('input', e=> s.intensity = e.target.value);
     const notePicker = row.querySelector('.quick-note-picker');
     if (notePicker) notePicker.addEventListener('change', e=>{
@@ -1233,7 +1242,7 @@ function buildPrintSheet(){
         ${showNames ? `<h3>${tidy(exName)}</h3>` : ''}
         <div class="p-region">${regionLabels[ex.region]}</div>
         <div class="p-dose">${doseHtml(strings.dose(s.sets, reps))}</div>
-        ${ex.default_frequency ? `<div class="p-freq">${escapeHtml(strings.freq(lang === 'ru' ? translateFreqRu(ex.default_frequency) : ex.default_frequency))}</div>` : ''}
+        ${(s.frequency || '').trim() ? `<div class="p-freq">${escapeHtml(strings.freq(lang === 'ru' ? translateFreqRu(s.frequency) : s.frequency.trim()))}</div>` : ''}
         ${notes ? `<div class="p-notes">${escapeHtml(tidy(notes))}</div>` : ''}
         <div class="p-instructions">${tidy(instructions)}</div>
       </div>
