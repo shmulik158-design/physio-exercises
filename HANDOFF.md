@@ -653,3 +653,13 @@ Decisions made with the user (physiotherapist), applied to the data:
 - sh_er_passive_stretch_dumbbell: supine passive ER stretch at 90 deg abduction using a dumbbell; stretch dose format (6 x 20 s or 3 x 40 s); variant of shoulder_er_stretch.
 - knee_squat_table_support: image replaced.
 - All new entries carry default_frequency and the standard safety/breathing sentence (HE + RU).
+
+## Update 2026-12-11 - UI polish phases 1, 2, 2.5 (screen only)
+
+- New screen-only tokens `--ui-*` (canvas/surface/ink/accent/border/radii/font). Print CSS keeps reading the legacy `--ink`, `--ink-soft`, `--teal` and its own fonts (Assistant, Source Sans 3 for RU): never alias or change those legacy values, it would alter the printed handout. Print output was verified pixel-identical (HE + RU) before/after each phase.
+- Font: IBM Plex Sans Hebrew for all screen UI (Assistant/Source Sans 3 stay loaded for print).
+- Library cards: no "updated" line, no frame around the art, quiet secondary add button, "✓ בדף" selected state, light variant badge.
+- Builder sidebar: 3 zones (slim pinned header with count, scrolling middle with patient name + collapsible settings + cards + general notes, pinned footer with the print button). Header is sticky; `--header-h` and `--sbw` (scrollbar width) are set by JS.
+- Settings (therapist name, print language, print size, include names) persist in localStorage; patient name, exercises and notes never do. Empty therapist name opens the settings and focuses the field; clicking print with it empty does the same (the button is disabled only when there are no exercises).
+- Selected-exercise cards: real thumbnail, 2-row dosage, therapist note and instruction editing collapsed by default (RTL chevron fixed).
+- Disclaimer + feedback mailto moved into an info dialog (`?` in the header); the raw email address is no longer shown.
