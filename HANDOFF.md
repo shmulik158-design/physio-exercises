@@ -646,3 +646,10 @@ Decisions made with the user (physiotherapist), applied to the data:
 - Previously flagged rows decided by the user: lumbar_jefferson_curls = 1 x 10-15 reps, once a day (no blanket weight/range limit; therapist responsibility); ankle_short_foot = 3 x 5-10 holds of 5 s, daily; hip_bird_dog = 1-2 x 10-15 per side, daily; pullups = frequency left empty on purpose; knee_prone_passive_extension = stretch dose 3-6 x 20-40 s, daily. knee_quad_sets dose is still undecided (evidence is only patient handouts: ~10 reps, 5-10 s holds, several times a day).
 - Cervical movement doses (cervical_flexion/extension/lateral_flexion/rotation, currently 3-6 x 20-40 s) are under review; no change made yet.
 - Spelling fixes need no approval (user rule): שנייה/השנייה, באוויר; id typo shoulder_er_stertch fixed to shoulder_er_stretch (image renamed).
+
+## Update 2026-12-10 - batch of 11 new exercises (library now 116)
+
+- Added: knee_single_leg_squat, knee_bulgarian_split_squat (variant of knee_lunge), ankle_heel_raise_step_wall and ankle_soleus_heel_raise (variants of ankle_heels_raises), core_dead_bug, thoracic_open_book, sh_er_band (lead) with variants sh_er_side_lying_band, hip_standing_march_chair, lumbar_sciatic_neural_glide (standalone, distinguished from hip_hamstring_stretch_v2 in text only: knee extension + ankle dorsiflexion, no hold, no tingling).
+- sh_er_passive_stretch_dumbbell: supine passive ER stretch at 90 deg abduction using a dumbbell; stretch dose format (6 x 20 s or 3 x 40 s); variant of shoulder_er_stretch.
+- knee_squat_table_support: image replaced.
+- All new entries carry default_frequency and the standard safety/breathing sentence (HE + RU).
