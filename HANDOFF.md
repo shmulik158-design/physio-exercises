@@ -663,3 +663,11 @@ Decisions made with the user (physiotherapist), applied to the data:
 - Settings (therapist name, print language, print size, include names) persist in localStorage; patient name, exercises and notes never do. Empty therapist name opens the settings and focuses the field; clicking print with it empty does the same (the button is disabled only when there are no exercises).
 - Selected-exercise cards: real thumbnail, 2-row dosage, therapist note and instruction editing collapsed by default (RTL chevron fixed).
 - Disclaimer + feedback mailto moved into an info dialog (`?` in the header); the raw email address is no longer shown.
+
+## Update 2026-12-11 (later) - UI polish phase 3
+
+- Library search/filter row is sticky under a slimmer header (~47px; `--header-h` measured by JS drives all sticky offsets).
+- Required-field convention: only the therapist name is marked with `*` (before the label "שם המטפל/ת"); "לא חובה" labels removed everywhere; patient name placeholder carries the privacy note.
+- Print size option wording: "גדול (נגיש)"; settings summary shows "גדול".
+- Full exercise name in `title` tooltips on selected cards; region accent colours (shoulder/knee/lumbar/wrist) slightly muted via the `:root` region variables (print does not use them).
+- Print output re-verified pixel-identical (HE + RU).

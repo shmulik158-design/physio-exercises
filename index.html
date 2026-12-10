@@ -16,14 +16,14 @@
     --teal-dim:#7FA39E;
     --teal-dark:#1B302E;
     --line:#DAD9CE;
-    --shoulder:#C9773F;
+    --shoulder:#BE7F58;
     --cervical:#7C8F6E;
     --thoracic:#8E7A9C;
-    --lumbar:#B85C6B;
+    --lumbar:#B26E7A;
     --hip:#4D7C8A;
-    --knee:#C9A227;
+    --knee:#BFA24E;
     --ankle:#5B8266;
-    --wrist:#9B6B4A;
+    --wrist:#9A7358;
     --core:#5D6D7E;
 
     /* Screen-only UI tokens (Phase 1 polish). The print sheet keeps reading the legacy tokens above - never alias them. */
@@ -69,13 +69,14 @@
   header.app-bar{
     position:sticky; top:0; z-index:40;
     display:flex; align-items:center; justify-content:space-between;
-    padding:var(--sp-4) var(--sp-6);
+    padding:9px var(--sp-6);
     border-bottom:1px solid var(--ui-border);
     background:var(--ui-surface);
   }
   .brand{display:flex; align-items:center; gap:var(--sp-3);}
   .brand .mark{flex:none;}
-  header.app-bar h1{font-size:var(--text-2xl); color:var(--ui-accent); font-weight:700;}
+  header.app-bar h1{font-size:19px; line-height:1.2; color:var(--ui-accent); font-weight:700;}
+  header.app-bar .brand .mark{width:24px; height:24px;}
   header.app-bar .tag{
     font-family:var(--ui-font); font-size:var(--text-2xs); color:var(--ui-ink-2);
     letter-spacing:0; border:1px solid var(--ui-border); border-radius:var(--ui-r-tag);
@@ -86,7 +87,7 @@
     display:grid;
     grid-template-columns:1fr 400px;
     gap:0;
-    min-height:calc(100vh - 66px);
+    min-height:calc(100vh - 52px);
   }
   @media (max-width: 900px){
     .layout{grid-template-columns:1fr;}
@@ -95,7 +96,10 @@
   /* ---------- Library (left) ---------- */
   .library{padding:var(--sp-5) var(--sp-6);}
   .filters{
-    display:flex; gap:var(--sp-3); flex-wrap:wrap; margin-bottom:var(--sp-2);
+    display:flex; gap:var(--sp-3); flex-wrap:wrap; margin-bottom:var(--sp-3);
+    position:sticky; top:var(--header-h, 52px); z-index:20;
+    background:var(--ui-canvas); border-bottom:1px solid var(--ui-border);
+    margin-inline:calc(-1 * var(--sp-6)); padding:10px var(--sp-6);
   }
   .search-wrap{position:relative; flex:1; min-width:200px;}
   .search-wrap .search-icon{
@@ -235,7 +239,7 @@
     display:flex; flex-direction:column; gap:0;
     /* Stays in view while the library scrolls; scrolls internally if the sheet outgrows the screen
        (the print button then sticks to the panel's bottom edge). */
-    position:sticky; top:var(--header-h, 66px); align-self:start; height:calc(100vh - var(--header-h, 66px));
+    position:sticky; top:var(--header-h, 52px); align-self:start; height:calc(100vh - var(--header-h, 52px));
     overflow:hidden;
   }
   .builder > *{flex-shrink:0;}
@@ -408,10 +412,10 @@
   .doc-copy .copy-confirm.show{opacity:1;}
 
   /* ---------- Phase 2: three-zone builder ---------- */
-  .b-top{padding:12px 16px 12px calc(16px + var(--sbw, 0px)); border-bottom:1px solid var(--ui-border); width:100%; min-width:0;}
+  .b-top{padding:10px 16px 10px calc(16px + var(--sbw, 0px)); border-bottom:1px solid var(--ui-border); width:100%; min-width:0;}
   .b-top, .b-scroll, .b-foot{box-sizing:border-box;}
   .b-title{display:flex; align-items:center; gap:var(--sp-2);}
-  .b-title h2{font-size:var(--text-xl);}
+  .b-title h2{font-size:16.5px;}
   .builder .patient-field.compact{font-size:var(--text-xs); display:flex; flex-direction:column; gap:4px;}
   .builder .patient-field.compact .hint{color:var(--ui-ink-3);}
   .builder .patient-field.compact input, .builder .patient-field.compact select{margin-top:0; height:36px; padding:0 10px; font-size:var(--text-sm);}
@@ -430,6 +434,7 @@
   .settings-panel[hidden]{display:none;}
   .settings-row{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-2);}
   .builder input.invalid{border-color:#C9773F; box-shadow:0 0 0 2px rgba(201,119,63,.18);}
+  .req{color:#B5683A; font-weight:700;}
   .field-error{color:#A85A28; font-size:var(--text-2xs);}
   .b-scroll{padding:var(--sp-3) 16px; width:100%; min-width:0; scrollbar-gutter:stable;}
   .b-scroll > *{width:100%; min-width:0; max-width:100%;}
@@ -628,7 +633,7 @@
     <div class="b-scroll">
       <label class="patient-field compact">
         שם המטופל
-        <input id="patientName" type="text" placeholder="לא חובה — לא נשמר, מוצג רק על הדף">
+        <input id="patientName" type="text" placeholder="לא נשמר, מוצג רק על הדף">
       </label>
       <button type="button" class="settings-pill" id="settingsToggle" aria-expanded="false" aria-controls="settingsPanel">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M3 5.5h8M15 5.5h2M3 14.5h2M9 14.5h8"/><circle cx="13" cy="5.5" r="2"/><circle cx="7" cy="14.5" r="2"/></svg>
@@ -637,7 +642,7 @@
       </button>
       <div class="settings-panel" id="settingsPanel" hidden>
         <label class="patient-field compact">
-          המטפל/ת המפיק/ה <span class="hint">— חובה להדפסה, יודפס על הדף</span>
+          <span><span class="req" aria-hidden="true">*</span> שם המטפל/ת</span>
           <input id="therapistName" name="therapist_name" type="text" placeholder="שם מלא" autocomplete="on">
           <span class="field-error" id="therapistError" hidden>יש להזין שם מטפל/ת כדי להדפיס</span>
         </label>
@@ -653,7 +658,7 @@
             גודל הדפסה
             <select id="printSize">
               <option value="normal">רגיל</option>
-              <option value="large">מוגדל (כתב גדול)</option>
+              <option value="large">גדול (נגיש)</option>
             </select>
           </label>
         </div>
@@ -677,7 +682,7 @@
       <details class="free-text" id="freeTextBox">
         <summary>
           <svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></svg>
-          <span>הערות כלליות בתחתית הדף <span class="hint">— לא חובה</span></span>
+          <span>הערות כלליות בתחתית הדף</span>
         </summary>
         <textarea id="freeText" rows="2" placeholder="טקסט חופשי שיודפס בסוף הדף" aria-label="הערות כלליות בתחתית הדף"></textarea>
         <select class="quick-note-picker" id="paragraphPicker" aria-label="הוסף פסקה שמורה" hidden></select>
@@ -1180,7 +1185,7 @@ function updatePrintButtonState(){
 const SETTINGS_KEYS = { therapistName: 'therapistName', printLanguage: 'printLanguage', printSize: 'printSize' };
 function updateSettingsSummary(){
   const lang = document.getElementById('printLanguage').value === 'ru' ? 'רוסית' : 'עברית';
-  const size = document.getElementById('printSize').value === 'large' ? 'מוגדל' : 'רגיל';
+  const size = document.getElementById('printSize').value === 'large' ? 'גדול' : 'רגיל';
   const therapist = document.getElementById('therapistName').value.trim();
   document.getElementById('settingsSummary').textContent = `${lang} · ${size} · ${therapist || 'הזן שם מטפל/ת'}`;
   document.getElementById('settingsToggle').classList.toggle('missing', !therapist);
@@ -1266,7 +1271,7 @@ function renderSheet(){
       <div class="sheet-item-head">
         <div class="thumb-sm"><img src="./images/${s.ex.image_file}" alt="" decoding="async" onerror="handleImgError(this, '${s.ex.region}')"></div>
         <div class="info">
-          <div class="name">${s.ex.name_he}</div>
+          <div class="name" title="${escapeAttr(s.ex.name_he)}">${s.ex.name_he}</div>
           <div class="region-label">${REGION_LABELS[s.ex.region]}</div>
         </div>
         <div class="row-actions">
@@ -1291,12 +1296,12 @@ function renderSheet(){
           <input type="text" class="reps-input" value="${s.reps}">
         </div>
         <div class="field field-freq">
-          <label>תדירות <span class="hint">— לא חובה</span></label>
+          <label>תדירות</label>
           <input type="text" class="freq-input" list="freqSuggestions" value="${escapeAttr(s.frequency)}">
         </div>
       </div>
       <div class="note-field" ${(s.noteOpen || String(s.intensity||'').trim()) ? '' : 'hidden'}>
-        <label>הערות מטפל <span class="hint">— לא חובה</span></label>
+        <label>הערות מטפל</label>
         <input type="text" class="intensity-input" value="${escapeAttr(s.intensity)}">
         ${QUICK_NOTES.length ? `
         <select class="quick-note-picker" aria-label="הוסף הערה שמורה">
