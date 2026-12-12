@@ -158,6 +158,7 @@
   .ru-translation[open] summary{margin-bottom:var(--sp-3);}
   .ru-translation .field:last-child{margin-bottom:0;}
   .ru-translation input, .ru-translation textarea{direction:ltr; text-align:right;}
+  .ru-translation [dir="rtl"]{direction:rtl; text-align:right;}
 
   .drop{
     border:2px dashed var(--line); border-radius:var(--radius-md); padding:var(--sp-4); text-align:center;
@@ -206,8 +207,8 @@
         <svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></svg>
         <span>בנק הערות מהירות</span>
       </summary>
-      <div class="sub">שורה אחת = הערה אחת, בפורמט: עברית | Русский. התרגום לרוסית אופציונלי — הוא יודפס בדף הרוסי במקום העברית.</div>
-      <textarea id="quickNotesText" rows="6" dir="auto" placeholder="רגל חזקה קדמית | Сильная нога впереди&#10;לעבוד עם משקל קל | Работайте с лёгким весом"></textarea>
+      <div class="sub">שורה אחת = הערה אחת, בפורמט: עברית | Русский | English | العربية. כל התרגומים אופציונליים — כל תרגום יודפס בדף בשפה שלו במקום העברית. אפשר להשאיר מקום ריק: עברית |  | English.</div>
+      <textarea id="quickNotesText" rows="6" dir="auto" placeholder="רגל חזקה קדמית | Сильная нога впереди | Strong leg in front | الساق القوية في الأمام"></textarea>
       <button class="btn-ghost" id="saveQuickNotesBtn" type="button">שמור בנק הערות</button>
       <div class="msg" id="quickNotesMsg"></div>
     </details>
@@ -308,6 +309,44 @@
       </div>
     </details>
 
+    <details class="ru-translation">
+      <summary>
+        <svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></svg>
+        <span>תרגום לאנגלית — אופציונלי, להדפסה בלבד</span>
+      </summary>
+      <div class="field">
+        <label for="f_name_en">שם התרגיל (אנגלית)</label>
+        <input id="f_name_en" type="text" dir="ltr" placeholder="ריק = יוצג בעברית בדף המודפס">
+      </div>
+      <div class="field">
+        <label for="f_reps_en">חזרות או זמן (אנגלית)</label>
+        <input id="f_reps_en" type="text" dir="ltr" placeholder="לדוגמה: 10 repetitions">
+      </div>
+      <div class="field">
+        <label for="f_instructions_en">הוראות למטופל (אנגלית)</label>
+        <textarea id="f_instructions_en" dir="ltr" placeholder="ריק = יוצג הערה שהתרגום עדיין לא מוכן"></textarea>
+      </div>
+    </details>
+
+    <details class="ru-translation">
+      <summary>
+        <svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></svg>
+        <span>תרגום לערבית — אופציונלי, להדפסה בלבד</span>
+      </summary>
+      <div class="field">
+        <label for="f_name_ar">שם התרגיל (ערבית)</label>
+        <input id="f_name_ar" type="text" dir="rtl" placeholder="ריק = יוצג בעברית בדף המודפס">
+      </div>
+      <div class="field">
+        <label for="f_reps_ar">חזרות או זמן (ערבית)</label>
+        <input id="f_reps_ar" type="text" dir="rtl" placeholder="לדוגמה: 10 تكرارات">
+      </div>
+      <div class="field">
+        <label for="f_instructions_ar">הוראות למטופל (ערבית)</label>
+        <textarea id="f_instructions_ar" dir="rtl" placeholder="ריק = יוצג הערה שהתרגום עדיין לא מוכן"></textarea>
+      </div>
+    </details>
+
     <div class="field">
       <label>תמונה</label>
       <div class="drop" id="drop">
@@ -369,14 +408,19 @@ fetch('/api/data').then(r=>r.json()).then(d=>{
   renderList();
 }).catch(()=> setMsg('err', 'לא הצלחתי להתחבר לשרת המקומי. ודא שהחלון השחור עדיין פתוח.'));
 
-// textarea line <-> { he, ru }:  "עברית | Русский"  (the Russian half is optional)
+// textarea line <-> { he, ru, en, ar }:  "עברית | Русский | English | العربية"  (every part after the Hebrew is optional;
+// an empty middle part is kept as an empty slot, e.g. "עברית |  | English")
 function notesToLines(notes){
-  return notes.map(n => n.ru ? `${n.he} | ${n.ru}` : n.he).join('\n');
+  return notes.map(n => {
+    const parts = [n.he, n.ru || '', n.en || '', n.ar || ''];
+    while (parts.length > 1 && !parts[parts.length - 1]) parts.pop();
+    return parts.join(' | ');
+  }).join('\n');
 }
 function linesToNotes(text){
   return text.split('\n').map(line => {
-    const [he, ...rest] = line.split('|');
-    return { he: he.trim(), ru: rest.join('|').trim() };
+    const [he, ru, en, ar] = line.split('|').map(x => (x || '').trim());
+    return { he, ru: ru || '', en: en || '', ar: ar || '' };
   }).filter(n => n.he);
 }
 
@@ -410,7 +454,13 @@ function addParagraphCard(p){
   const del = document.createElement('button');
   del.type = 'button'; del.className = 'btn-ghost para-del'; del.textContent = 'מחק פסקה';
   del.addEventListener('click', ()=> card.remove());
-  card.append(he, ru, del);
+  const en = document.createElement('textarea');
+  en.className = 'en'; en.rows = 3; en.placeholder = 'English translation (optional)'; en.dir = 'ltr';
+  en.value = (p && p.en) || '';
+  const ar = document.createElement('textarea');
+  ar.className = 'ar'; ar.rows = 3; ar.placeholder = 'الترجمة إلى العربية (اختياري)'; ar.dir = 'rtl';
+  ar.value = (p && p.ar) || '';
+  card.append(he, ru, en, ar, del);
   $('paragraphsList').appendChild(card);
   return card;
 }
@@ -424,7 +474,7 @@ $('addParagraphBtn').addEventListener('click', ()=> addParagraphCard().querySele
 
 $('saveParagraphsBtn').addEventListener('click', async ()=>{
   const paragraphs = [...document.querySelectorAll('.para-card')]
-    .map(c => ({ he: c.querySelector('.he').value.trim(), ru: c.querySelector('.ru').value.trim() }))
+    .map(c => ({ he: c.querySelector('.he').value.trim(), ru: c.querySelector('.ru').value.trim(), en: c.querySelector('.en').value.trim(), ar: c.querySelector('.ar').value.trim() }))
     .filter(p => p.he);
   const msg = $('paragraphsMsg');
   msg.className = 'msg busy'; msg.textContent = 'שומר...';
@@ -523,6 +573,7 @@ function clearForm(){
   $('f_sets').value = '3'; $('f_reps').value = '10 חזרות';
   $('f_instructions').value = '';
   $('f_name_ru').value = ''; $('f_reps_ru').value = ''; $('f_freq').value = ''; $('f_instructions_ru').value = '';
+  ['en', 'ar'].forEach(l => { $('f_name_' + l).value = ''; $('f_reps_' + l).value = ''; $('f_instructions_' + l).value = ''; });
   $('dropInner').textContent = 'גרור לכאן תמונה, או לחץ לבחירה';
   $('deleteBtn').style.display = 'none';
   $('lastEdited').style.display = 'none';
@@ -547,6 +598,11 @@ function loadForEdit(id){
   $('f_reps_ru').value = ex.default_reps_ru || '';
   $('f_freq').value = ex.default_frequency || '';
   $('f_instructions_ru').value = ex.instructions_ru || '';
+  ['en', 'ar'].forEach(l => {
+    $('f_name_' + l).value = ex['name_' + l] || '';
+    $('f_reps_' + l).value = ex['default_reps_' + l] || '';
+    $('f_instructions_' + l).value = ex['instructions_' + l] || '';
+  });
   $('dropInner').innerHTML = `<img src="/images/${ex.image_file}?t=${Date.now()}" alt=""><div>התמונה הנוכחית — גרור חדשה כדי להחליף</div>`;
   $('deleteBtn').style.display = '';
   if (ex.updated_at){
@@ -626,6 +682,12 @@ $('saveBtn').addEventListener('click', async ()=>{
     instructions_he: $('f_instructions').value,
     name_ru: $('f_name_ru').value.trim(),
     default_reps_ru: $('f_reps_ru').value.trim(),
+    name_en: $('f_name_en').value.trim(),
+    default_reps_en: $('f_reps_en').value.trim(),
+    instructions_en: $('f_instructions_en').value,
+    name_ar: $('f_name_ar').value.trim(),
+    default_reps_ar: $('f_reps_ar').value.trim(),
+    instructions_ar: $('f_instructions_ar').value,
     default_frequency: $('f_freq').value.trim(),
     instructions_ru: $('f_instructions_ru').value,
     image_data: pendingImage

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>בונה דפי תרגילים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;500;600;700&family=Roboto+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;500;600;700&family=Roboto+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#F6F6F1;
@@ -529,6 +529,8 @@
       --p-text:10pt; --p-dose:13pt; --p-small:8.5pt; --p-thumb:3.2cm; --p-num:18pt;
     }
     #print-sheet:lang(ru){font-family:'Source Sans 3','Assistant',system-ui,sans-serif;}
+    #print-sheet:lang(en){font-family:'Source Sans 3','Assistant',system-ui,sans-serif;}
+    #print-sheet:lang(ar){font-family:'Noto Sans Arabic','Assistant',system-ui,sans-serif;}
     #print-sheet.large{--p-text:14.5pt; --p-dose:18pt; --p-small:10.5pt; --p-thumb:5cm; --p-num:24pt;}
     #print-sheet h1, #print-sheet h3{font-family:inherit;}
     body{background:#fff;}
@@ -666,6 +668,8 @@
             <select id="printLanguage">
               <option value="he">עברית</option>
               <option value="ru">רוסית — Русский</option>
+              <option value="en">אנגלית — English</option>
+              <option value="ar">ערבית — العربية</option>
             </select>
           </label>
           <label class="patient-field compact">
@@ -777,6 +781,19 @@ const REGION_LABELS_RU = {
   shoulder:"Плечо", cervical:"Шея", thoracic:"Верхняя часть спины",
   lumbar:"Поясница", hip:"Бедро", knee:"Колено", ankle:"Голеностоп", wrist:"Запястье", core:"Кор"
 };
+const REGION_LABELS_EN = {
+  shoulder:"Shoulder", cervical:"Neck", thoracic:"Upper back",
+  lumbar:"Lower back", hip:"Hip", knee:"Knee", ankle:"Ankle", wrist:"Wrist", core:"Core"
+};
+const REGION_LABELS_AR = {
+  shoulder:"الكتف", cervical:"الرقبة", thoracic:"أعلى الظهر",
+  lumbar:"أسفل الظهر", hip:"الورك", knee:"الركبة", ankle:"الكاحل", wrist:"المعصم", core:"عضلات الجذع"
+};
+const REGION_LABELS_BY_LANG = { he: REGION_LABELS, ru: REGION_LABELS_RU, en: REGION_LABELS_EN, ar: REGION_LABELS_AR };
+// Languages whose sheet reads right-to-left, and the locale used for the printed date.
+const RTL_LANGS = ['he', 'ar'];
+const DATE_LOCALES = { he: 'he-IL', ru: 'ru-RU', en: 'en-GB', ar: 'ar-u-nu-latn' };
+const PRINT_FONTS = { he: ['Assistant', 'שלום'], ru: ['"Source Sans 3"', 'Планка'], en: ['"Source Sans 3"', 'Plank'], ar: ['"Noto Sans Arabic"', 'تمرين'] };
 const PRINT_STRINGS = {
   he: {
     title: "תוכנית תרגילים",
@@ -801,6 +818,30 @@ const PRINT_STRINGS = {
     footerCount: n => `Упражнений: ${n}`,
     footerBrand: "Конструктор упражнений",
     instructionsPending: "(перевод инструкции ещё не готов)"
+  },
+  en: {
+    title: "Exercise Plan",
+    freeTextHeading: "Notes",
+    patient: name => `Name: ${name}`,
+    therapist: name => `Prepared by: ${name}`,
+    dose: (sets, reps) => `${sets} sets × ${reps}`,
+    freq: f => `Frequency: ${f}`,
+    disclaimer: "The images are for illustration only — perform the exercise strictly as instructed by your physiotherapist.",
+    footerCount: n => `${n} exercises`,
+    footerBrand: "Exercise Sheet Builder",
+    instructionsPending: "(translation of the instructions is not ready yet)"
+  },
+  ar: {
+    title: "برنامج التمارين",
+    freeTextHeading: "ملاحظات",
+    patient: name => `الاسم: ${name}`,
+    therapist: name => `أعدّه: ${name}`,
+    dose: (sets, reps) => `${sets} مجموعات × ${reps}`,
+    freq: f => `عدد المرات: ${f}`,
+    disclaimer: "الصور للتوضيح فقط — نفّذ التمرين وفق تعليمات أخصائي العلاج الطبيعي فقط.",
+    footerCount: n => `عدد التمارين: ${n}`,
+    footerBrand: "منشئ صفحات التمارين",
+    instructionsPending: "(ترجمة التعليمات غير جاهزة بعد)"
   }
 };
 
@@ -838,7 +879,8 @@ const escapeAttr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
 const fixGershayim = s => String(s).replace(/([א-ת])"([א-ת])/g, '$1״$2');
 const escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // Dose line: escape, then wrap the numbers so CSS can make them the largest, boldest thing on the row.
-const doseHtml = s => escapeHtml(s).replace(/(\d+(?:[-–]\d+)?)/g, '<span class="num">$1</span>');
+// ltrNums (Arabic sheet): isolate each number so a range like 8–12 keeps its left-to-right order inside right-to-left text.
+const doseHtml = (s, ltrNums = false) => escapeHtml(s).replace(/(\d+(?:[-–]\d+)?)/g, `<span class="num"${ltrNums ? ' dir="ltr"' : ''}>$1</span>`);
 
 function formatShortDate(iso){
   const [y, m, d] = iso.split('-');
@@ -857,6 +899,24 @@ const FREQ_RU = {
   'בוקר וערב': 'утром и вечером'
 };
 const translateFreqRu = f => FREQ_RU[(f || '').trim()] || f;
+const FREQ_EN = {
+  'פעם ביום': 'once a day',
+  '1-2 פעמים ביום': '1–2 times a day',
+  'יום כן יום לא': 'every other day',
+  '3 פעמים בשבוע': '3 times a week',
+  'פעמיים ביום': 'twice a day',
+  'בוקר וערב': 'morning and evening'
+};
+const FREQ_AR = {
+  'פעם ביום': 'مرة في اليوم',
+  '1-2 פעמים ביום': 'مرة إلى مرتين في اليوم',
+  'יום כן יום לא': 'يوماً بعد يوم',
+  '3 פעמים בשבוע': '3 مرات في الأسبوع',
+  'פעמיים ביום': 'مرتان في اليوم',
+  'בוקר וערב': 'صباحاً ومساءً'
+};
+const FREQ_BY_LANG = { ru: FREQ_RU, en: FREQ_EN, ar: FREQ_AR };
+const translateFreq = (f, lang) => (FREQ_BY_LANG[lang] && FREQ_BY_LANG[lang][(f || '').trim()]) || f;
 
 const DOSE_TERMS_RU = [
   [/ביצוע בוקר וערב/g, 'Выполнять утром и вечером'],
@@ -873,9 +933,35 @@ const DOSE_TERMS_RU = [
 function translateDoseRu(text){
   return DOSE_TERMS_RU.reduce((t, [re, ru]) => t.replace(re, ru), text);
 }
+const DOSE_TERMS_EN = [
+  [/ביצוע בוקר וערב/g, 'Perform morning and evening'],
+  [/לכל רגל/g, 'per leg'],
+  [/לכל צד/g, 'per side'],
+  [/לכל מנח/g, 'per position'],
+  [/החזקות/g, 'holds'],
+  [/חזרות/g, 'repetitions'],
+  [/שניות/g, 'seconds'],
+  [/דקות/g, 'minutes'],
+  [/(^|\s)של(\s|$)/g, '$1of$2'],
+  [/(^|[\s(])או(?=[\s)])/g, '$1or']
+];
+const DOSE_TERMS_AR = [
+  [/ביצוע בוקר וערב/g, 'نفّذ صباحاً ومساءً'],
+  [/לכל רגל/g, 'لكل ساق'],
+  [/לכל צד/g, 'لكل جانب'],
+  [/לכל מנח/g, 'لكل وضعية'],
+  [/החזקות/g, 'ثباتات'],
+  [/חזרות/g, 'تكرارات'],
+  [/שניות/g, 'ثانية'],
+  [/דקות/g, 'دقيقة'],
+  [/(^|\s)של(\s|$)/g, '$1لمدة$2'],
+  [/(^|[\s(])או(?=[\s)])/g, '$1أو']
+];
+const DOSE_TERMS_BY_LANG = { ru: DOSE_TERMS_RU, en: DOSE_TERMS_EN, ar: DOSE_TERMS_AR };
+const translateDose = (text, lang) => (DOSE_TERMS_BY_LANG[lang] || []).reduce((t, [re, to]) => t.replace(re, to), text);
 
 let EXERCISES = [];
-let QUICK_NOTES = []; // [{ he, ru }] — legacy plain strings are accepted and treated as Hebrew-only
+let QUICK_NOTES = []; // [{ he, ru, en, ar }] — legacy plain strings are accepted and treated as Hebrew-only
 let PARAGRAPHS = [];  // same shape — longer blocks for the closing note at the bottom of the sheet
 
 // Loads a { he, ru } bank file. A missing file just means "no bank yet" — not an error the therapist needs to see.
@@ -883,7 +969,7 @@ function loadBank(file){
   return fetch(file, { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : [])
     .then(items => (Array.isArray(items) ? items : [])
-      .map(n => typeof n === 'string' ? { he: n, ru: '' } : { he: n.he || '', ru: n.ru || '' })
+      .map(n => typeof n === 'string' ? { he: n, ru: '', en: '', ar: '' } : { he: n.he || '', ru: n.ru || '', en: n.en || '', ar: n.ar || '' })
       .filter(n => n.he))
     .catch(() => []);
 }
@@ -940,13 +1026,12 @@ function applyTemplate(tpl){
 
 // Free-text fields may mix bank entries and hand-typed text. For the Russian sheet, swap every
 // bank entry for its Russian version; anything typed by hand passes through as-is.
-function translateWithBank(text, bank){
+function translateWithBank(text, bank, lang = 'ru'){
   return [...bank]
-    .filter(n => n.ru)
+    .filter(n => n[lang])
     .sort((a, b) => b.he.length - a.he.length)
-    .reduce((t, n) => t.split(n.he).join(n.ru), text);
+    .reduce((t, n) => t.split(n.he).join(n[lang]), text);
 }
-const translateNotesRu = text => translateWithBank(text, QUICK_NOTES);
 
 function populateParagraphPicker(){
   const picker = document.getElementById('paragraphPicker');
@@ -1039,8 +1124,7 @@ function init(){
 
       // The sheet is display:none on screen, so the browser never fetched its webfont: load it now,
       // otherwise the first print can fall back to a system font. Never block printing on it (2s cap).
-      const family = lang === 'ru' ? '"Source Sans 3"' : 'Assistant';
-      const sample = lang === 'ru' ? 'Планка' : 'שלום';
+      const [family, sample] = PRINT_FONTS[lang] || PRINT_FONTS.he;
       try {
         await Promise.race([
           Promise.all(['400', '600', '700'].map(w => document.fonts.load(`${w} 12pt ${family}`, sample))),
@@ -1309,7 +1393,7 @@ function updatePrintButtonState(){
 // ---- Clinician settings: collapsible, persisted (never patient data) ----
 const SETTINGS_KEYS = { therapistName: 'therapistName', printLanguage: 'printLanguage', printSize: 'printSize' };
 function updateSettingsSummary(){
-  const lang = document.getElementById('printLanguage').value === 'ru' ? 'רוסית' : 'עברית';
+  const lang = { he: 'עברית', ru: 'רוסית', en: 'אנגלית', ar: 'ערבית' }[document.getElementById('printLanguage').value] || 'עברית';
   const size = document.getElementById('printSize').value === 'large' ? 'גדול' : 'רגיל';
   const therapist = document.getElementById('therapistName').value.trim();
   document.getElementById('settingsSummary').textContent = `${lang} · ${size} · ${therapist || 'הזן שם מטפל/ת'}`;
@@ -1331,7 +1415,7 @@ function flagTherapistMissing(){
 function initSettings(){
   const el = id => document.getElementById(id);
   try {
-    const l = localStorage.getItem(SETTINGS_KEYS.printLanguage); if (l === 'he' || l === 'ru') el('printLanguage').value = l;
+    const l = localStorage.getItem(SETTINGS_KEYS.printLanguage); if (['he', 'ru', 'en', 'ar'].includes(l)) el('printLanguage').value = l;
     const z = localStorage.getItem(SETTINGS_KEYS.printSize); if (z === 'normal' || z === 'large') el('printSize').value = z;
     const t = localStorage.getItem(SETTINGS_KEYS.therapistName); if (t) el('therapistName').value = t;
   } catch (e) { /* storage unavailable: defaults */ }
@@ -1497,25 +1581,28 @@ function populateRegionFilter(){
   });
 }
 
+// A Latin/Hebrew name inside Arabic text would otherwise drag the colon and punctuation around it.
+const isolateName = (n, lang) => lang === 'ar' ? '\u2068' + n + '\u2069' : n;
+
 function buildPrintSheet(){
-  const lang = document.getElementById('printLanguage').value; // 'he' | 'ru'
+  const lang = document.getElementById('printLanguage').value; // 'he' | 'ru' | 'en' | 'ar'
   const strings = PRINT_STRINGS[lang];
-  const regionLabels = lang === 'ru' ? REGION_LABELS_RU : REGION_LABELS;
+  const regionLabels = REGION_LABELS_BY_LANG[lang];
 
   const sheetEl = document.getElementById('print-sheet');
-  sheetEl.setAttribute('dir', lang === 'ru' ? 'ltr' : 'rtl');
+  sheetEl.setAttribute('dir', RTL_LANGS.includes(lang) ? 'rtl' : 'ltr');
   sheetEl.setAttribute('lang', lang); // selects the typeface (:lang(ru) -> Source Sans 3)
   sheetEl.classList.toggle('large', document.getElementById('printSize').value === 'large');
   const he = lang === 'he';
   const tidy = s => he ? fixGershayim(s) : String(s);
 
   const therapist = document.getElementById('therapistName').value.trim();
-  document.getElementById('pTherapist').textContent = therapist ? strings.therapist(therapist) : '';
+  document.getElementById('pTherapist').textContent = therapist ? strings.therapist(isolateName(therapist, lang)) : '';
   const name = document.getElementById('patientName').value.trim();
-  document.getElementById('pPatient').textContent = name ? strings.patient(name) : '';
+  document.getElementById('pPatient').textContent = name ? strings.patient(isolateName(name, lang)) : '';
   document.getElementById('pHeading').textContent = strings.title;
   document.getElementById('pDate').textContent = new Date().toLocaleDateString(
-    lang === 'ru' ? 'ru-RU' : 'he-IL', { year:'numeric', month:'long', day:'numeric' }
+    DATE_LOCALES[lang], { year:'numeric', month:'long', day:'numeric' }
   );
   document.getElementById('pFooterCount').textContent = strings.footerCount(sheet.length);
   document.getElementById('pFooterBrand').textContent = strings.footerBrand;
@@ -1523,7 +1610,7 @@ function buildPrintSheet(){
 
   // textContent (not innerHTML) — this is raw typed text, and its line breaks are kept by CSS pre-wrap.
   const freeRaw = document.getElementById('freeText').value.trim();
-  const freeText = lang === 'ru' ? translateWithBank(freeRaw, PARAGRAPHS) : freeRaw;
+  const freeText = he ? freeRaw : translateWithBank(freeRaw, PARAGRAPHS, lang);
   document.getElementById('pFreeText').hidden = !freeText;
   document.getElementById('pFreeTextHeading').textContent = strings.freeTextHeading;
   document.getElementById('pFreeTextBody').textContent = tidy(freeText);
@@ -1532,19 +1619,19 @@ function buildPrintSheet(){
   container.innerHTML = '';
   sheet.forEach((s, idx)=>{
     const ex = s.ex;
-    const exName = lang === 'ru' ? (ex.name_ru || ex.name_he) : ex.name_he;
+    const exName = he ? ex.name_he : (ex['name_' + lang] || ex.name_he);
     const showNames = document.getElementById('printNames').checked; // off by default: names are often clinical jargon
     // Russian: untouched fields use the curated Russian default; fields the therapist edited
     // are honoured (dosage + bank notes are translated, hand-typed instructions print as typed).
     const repsEdited = s.reps !== ex.default_reps;
-    const reps = lang !== 'ru' ? s.reps
-      : (!repsEdited && ex.default_reps_ru) ? ex.default_reps_ru
-      : translateDoseRu(s.reps);
+    const reps = he ? s.reps
+      : (!repsEdited && ex['default_reps_' + lang]) ? ex['default_reps_' + lang]
+      : translateDose(s.reps, lang);
     const instructionsEdited = s.instructions !== resolveDefaultInstructions(ex);
-    const instructions = lang !== 'ru' ? s.instructions
+    const instructions = he ? s.instructions
       : instructionsEdited ? s.instructions
-      : (ex.instructions_ru || strings.instructionsPending);
-    const notes = lang === 'ru' ? translateNotesRu(s.intensity) : s.intensity;
+      : (ex['instructions_' + lang] || strings.instructionsPending);
+    const notes = he ? s.intensity : translateWithBank(s.intensity, QUICK_NOTES, lang);
 
     const div = document.createElement('div');
     div.className = 'p-exercise';
@@ -1555,8 +1642,8 @@ function buildPrintSheet(){
       <div>
         ${showNames ? `<h3>${tidy(exName)}</h3>` : ''}
         <div class="p-region">${regionLabels[ex.region]}</div>
-        <div class="p-dose">${doseHtml(strings.dose(s.sets, reps))}</div>
-        ${(s.frequency || '').trim() ? `<div class="p-freq">${escapeHtml(strings.freq(lang === 'ru' ? translateFreqRu(s.frequency) : s.frequency.trim()))}</div>` : ''}
+        <div class="p-dose">${doseHtml(strings.dose(s.sets, reps), lang === 'ar')}</div>
+        ${(s.frequency || '').trim() ? `<div class="p-freq">${escapeHtml(strings.freq(he ? s.frequency.trim() : translateFreq(s.frequency, lang)))}</div>` : ''}
         ${notes ? `<div class="p-notes">${escapeHtml(tidy(notes))}</div>` : ''}
         <div class="p-instructions">${tidy(instructions)}</div>
       </div>

@@ -49,10 +49,10 @@ function writeExercises(list) {
   fs.renameSync(tmp, JSON_PATH);
 }
 
-// A quick note is { he, ru }. Legacy files held plain Hebrew strings — upgrade them on read.
+// A quick note is { he, ru, en, ar }. Legacy files held plain Hebrew strings — upgrade them on read.
 function normalizeNote(n) {
-  if (typeof n === 'string') return { he: str(n), ru: '' };
-  return { he: str(n && n.he), ru: str(n && n.ru) };
+  if (typeof n === 'string') return { he: str(n), ru: '', en: '', ar: '' };
+  return { he: str(n && n.he), ru: str(n && n.ru), en: str(n && n.en), ar: str(n && n.ar) };
 }
 
 // Both text banks (quick notes, saved paragraphs) are flat { he, ru } lists in their own JSON file.
@@ -392,6 +392,13 @@ const server = http.createServer(async (req, res) => {
         name_ru: str(body.name_ru),
         instructions_ru: str(body.instructions_ru),
         default_reps_ru: str(body.default_reps_ru),
+        // English / Arabic layers: same convention as Russian (empty = not translated yet).
+        name_en: str(body.name_en),
+        instructions_en: str(body.instructions_en),
+        default_reps_en: str(body.default_reps_en),
+        name_ar: str(body.name_ar),
+        instructions_ar: str(body.instructions_ar),
+        default_reps_ar: str(body.default_reps_ar),
         updated_at: new Date().toISOString().slice(0, 10)
       };
 

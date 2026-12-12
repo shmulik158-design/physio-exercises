@@ -681,3 +681,22 @@ Decisions made with the user (physiotherapist), applied to the data:
 - Variant reorganisation: sh_er_stretch_table is now the lead of the passive ER stretch group; shoulder_er_stretch and sh_er_passive_stretch_dumbbell are its variants.
 - Images: ankle_tandem_stance replaced with a style-consistent image; cervical_flexion.png lost its black frame (scan of all images found no other framed image). Originals are in the user's OneDrive backup folder (`*_OLD*`).
 - Known gaps: none of the templates is clinical advice; passive shoulder abduction is covered by the two new "אקטיבי-נעזר" exercises.
+
+## עדכון 2026-12-13 - אנגלית וערבית (שלבים: נתונים + בחירת שפת הדפסה)
+
+- `exercises.json`: לכל 121 התרגילים נוספו `name_en`, `instructions_en`, `default_reps_en`, `name_ar`, `instructions_ar`, `default_reps_ar`. נכתבו מחדש מהעברית הנוכחית (קבצי ה-CSV שהגיעו היו מיושנים בשמות, בניסוחים ובמינונים). משפטי הנשימה/בטיחות האחידים נוספו לפי סיום ההוראה בעברית. הערבית בלשון ציווי זכר. התרגומים נעשו בידי מודל - נדרשת בדיקה של דובר/ת שפה.
+- `index.html`: אפשרויות "אנגלית" ו"ערבית" בבחירת שפת ההדפסה. `PRINT_STRINGS`, תוויות אזורים, תדירויות ומילון מינון (למינון שנערך ידנית) לשתי השפות. ערבית = rtl, גופן Noto Sans Arabic; אנגלית = ltr, Source Sans 3. כללי CSS חדשים נוספו רק לשפות החדשות; הדפסת עברית ורוסית נבדקה כזהה פיקסל לפיקסל.
+- `loadBank` / `translateWithBank` קוראים כעת גם שדות `en` ו-`ar` בהערות המהירות ובפסקאות. עדיין אין נתונים כאלה ב-`quick-notes.json` / `paragraphs.json` - עד שיתווספו, הערה ללא תרגום מודפסת כפי שהוקלדה (בעברית).
+- `admin-server.js`: שמירת תרגיל ממזגת עם הרשומה הקיימת, לכן שדות en/ar לא נמחקים. אין עדיין שדות עריכה ל-en/ar בממשק הניהול.
+- נשאר: תרגום quick-notes ו-paragraphs, שדות en/ar בכלי הניהול, בדיקת דוברים, ושיוך שפה לתבניות.
+
+### שלב 2 (2026-12-13): הערות מהירות ופסקאות באנגלית ובערבית
+- `quick-notes.json` ו-`paragraphs.json`: נוספו שדות `en` ו-`ar` לכל הרשומות (4 הערות, פסקה אחת). נבדק שההדפסה באנגלית/ערבית/רוסית/עברית מחליפה כל רשומה בתרגומה, וטקסט שהוקלד ידנית נשאר כפי שהוקלד.
+- `admin-server.js` (`normalizeNote`) ו-`admin.html`: שמירת הבנקים שומרת כעת את en/ar (קודם שמירה מהכלי הייתה מוחקת אותם). הערות מהירות: שורה בפורמט `עברית | Русский | English | العربية`, כל חלק אחרי העברית אופציונלי. פסקאות: ארבע תיבות טקסט לכל כרטיס.
+- נדרש הפעלה מחדש של שרת הניהול כדי לראות את השינויים.
+
+### שלב 3 (2026-12-13): שדות עריכה לאנגלית ולערבית בכלי הניהול
+- `admin.html`: שני אזורים מתקפלים חדשים בטופס התרגיל, "תרגום לאנגלית" ו"תרגום לערבית" (שם, חזרות או זמן, הוראות), באותו מבנה כמו הרוסית. שדה הערבית מוצג מימין לשמאל.
+- `admin-server.js` (`POST /api/exercise`): שומר `name_en`, `instructions_en`, `default_reps_en`, `name_ar`, `instructions_ar`, `default_reps_ar`. ריק = עדיין לא תורגם (כמו ברוסית).
+- נבדק מול עותק זמני של השרת (פורט 8777): טעינה, עריכה, שמירה וניקוי טופס, ושדות הרוסית והערבית לא נפגעו.
+- נדרשת הפעלה מחדש של שרת הניהול.
