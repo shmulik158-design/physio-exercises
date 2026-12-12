@@ -1,0 +1,62 @@
+[
+  {
+    "id": "tpl_shoulder_passive_rom",
+    "name_he": "תנועתיות כתף פסיבית",
+    "items": [
+      {
+        "id": "shoulder_pendulum"
+      },
+      {
+        "id": "sh_hbb_stretch"
+      },
+      {
+        "id": "shoulder_er_stretch"
+      },
+      {
+        "id": "sh_wall_slide_flexion"
+      }
+    ],
+    "updated_at": "2026-12-12"
+  },
+  {
+    "id": "tpl_ankle_mobility_strength",
+    "name_he": "קרסול - מתיחות, טווח וחיזוק",
+    "items": [
+      {
+        "id": "ankle_gc_stretch"
+      },
+      {
+        "id": "ankle_dorsiflexion_wall"
+      },
+      {
+        "id": "ankle_heels_raises"
+      },
+      {
+        "id": "ankle_tandem_stance"
+      }
+    ],
+    "updated_at": "2026-12-12"
+  },
+  {
+    "id": "tpl_knee_early_rehab",
+    "name_he": "שיקום ברך ראשוני",
+    "items": [
+      {
+        "id": "knee_prone_passive_extension"
+      },
+      {
+        "id": "knee_band_aa_flx"
+      },
+      {
+        "id": "knee_quad_sets"
+      },
+      {
+        "id": "knee_active_slr"
+      },
+      {
+        "id": "hip_sit_to_stand"
+      }
+    ],
+    "updated_at": "2026-12-12"
+  }
+]

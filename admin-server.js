@@ -21,6 +21,7 @@ const IMAGES_DIR = path.join(ROOT, 'images');
 const AUTH_PATH = path.join(ROOT, 'admin-auth.json'); // gitignored — holds only a salted hash, never the password itself
 const QUICK_NOTES_PATH = path.join(ROOT, 'quick-notes.json');
 const PARAGRAPHS_PATH = path.join(ROOT, 'paragraphs.json');
+const TEMPLATES_PATH = path.join(ROOT, 'templates.json');
 const PORT = 8765;
 
 // Closed vocabularies — the whole point is that these can't drift.
@@ -72,6 +73,16 @@ const readQuickNotes = () => readBank(QUICK_NOTES_PATH);
 const writeQuickNotes = list => writeBank(QUICK_NOTES_PATH, list);
 const readParagraphs = () => readBank(PARAGRAPHS_PATH);
 const writeParagraphs = list => writeBank(PARAGRAPHS_PATH, list);
+
+// Shared sheet templates: [{ id, name_he, items:[{ id, sets?, reps?, frequency?, intensity? }], free_text?, updated_at }]
+function readTemplates() {
+  if (!fs.existsSync(TEMPLATES_PATH)) return [];
+  let raw = fs.readFileSync(TEMPLATES_PATH, 'utf8');
+  if (raw.charCodeAt(0) === 0xFEFF) raw = raw.slice(1);
+  const list = JSON.parse(raw);
+  return Array.isArray(list) ? list : [];
+}
+const writeTemplates = list => writeBank(TEMPLATES_PATH, list);
 
 function validate(ex, existing, isNew) {
   const errors = [];
@@ -278,6 +289,61 @@ const server = http.createServer(async (req, res) => {
       return res.end(fs.readFileSync(file));
     }
 
+    // --- static: the real sheet builder, opened in "admin mode" so it can save shared templates ---
+    if (req.method === 'GET' && route === '/builder') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      return res.end(fs.readFileSync(path.join(ROOT, 'index.html')));
+    }
+    if (req.method === 'GET' && ['/exercises.json', '/templates.json', '/paragraphs.json', '/quick-notes.json'].includes(route)) {
+      const file = path.join(ROOT, route.slice(1));
+      if (!fs.existsSync(file)) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      return res.end(fs.readFileSync(file));
+    }
+
+    // --- save (create or replace-by-name) a shared template ---
+    if (req.method === 'POST' && route === '/api/template') {
+      const body = await readBody(req);
+      const name = str(body.name_he);
+      const errors = [];
+      if (!name || name.length > 80) errors.push('שם התבנית חסר או ארוך מדי (עד 80 תווים).');
+      const exIds = new Set(readExercises().map(e => e.id));
+      const rawItems = Array.isArray(body.items) ? body.items : [];
+      if (rawItems.length < 1 || rawItems.length > 40) errors.push('התבנית חייבת להכיל בין 1 ל-40 תרגילים.');
+      const items = [];
+      for (const it of rawItems) {
+        const id = str(it && it.id);
+        if (!exIds.has(id)) { errors.push('תרגיל לא קיים: ' + id); continue; }
+        const item = { id };
+        for (const k of ['sets', 'reps', 'frequency', 'intensity']) {
+          const v = str(it[k]);
+          if (v.length > 200) errors.push('ערך ארוך מדי בשדה ' + k);
+          else if (v) item[k] = v;
+        }
+        items.push(item);
+      }
+      const freeText = str(body.free_text);
+      if (freeText.length > 2000) errors.push('ההערה הכללית ארוכה מדי.');
+      if (errors.length) return sendJSON(res, 400, { ok: false, errors });
+      const list = readTemplates();
+      const existing = list.find(t => t.name_he === name);
+      const tpl = { id: existing ? existing.id : 'tpl_' + Date.now().toString(36), name_he: name, items };
+      if (freeText) tpl.free_text = freeText;
+      tpl.updated_at = new Date().toISOString().slice(0, 10);
+      if (existing) list[list.indexOf(existing)] = tpl; else list.push(tpl);
+      writeTemplates(list);
+      return sendJSON(res, 200, { ok: true, replaced: !!existing, templates: list });
+    }
+
+    if (req.method === 'POST' && route === '/api/template/delete') {
+      const body = await readBody(req);
+      const list = readTemplates();
+      if (!list.some(t => t.id === body.id)) return sendJSON(res, 404, { ok: false, errors: ['התבנית לא נמצאה'] });
+      const next = list.filter(t => t.id !== body.id);
+      writeTemplates(next);
+      return sendJSON(res, 200, { ok: true, templates: next });
+    }
+
     // --- vocabularies + current library ---
     if (req.method === 'GET' && route === '/api/data') {
       return sendJSON(res, 200, {
@@ -410,7 +476,7 @@ const server = http.createServer(async (req, res) => {
       // into one generic "publish failed" message.
       let committed = false;
       try {
-        git(['add', 'exercises.json', 'quick-notes.json', 'paragraphs.json', 'images', 'index.html', 'admin.html', 'admin-server.js', 'add-exercise.bat']);
+        git(['add', 'exercises.json', 'templates.json', 'quick-notes.json', 'paragraphs.json', 'images', 'index.html', 'admin.html', 'admin-server.js', 'add-exercise.bat']);
         const status = git(['status', '--porcelain']).trim();
         if (!status) return sendJSON(res, 200, { ok: true, message: 'אין שינויים חדשים לפרסום' });
 
