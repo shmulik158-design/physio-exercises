@@ -700,3 +700,7 @@ Decisions made with the user (physiotherapist), applied to the data:
 - `admin-server.js` (`POST /api/exercise`): שומר `name_en`, `instructions_en`, `default_reps_en`, `name_ar`, `instructions_ar`, `default_reps_ar`. ריק = עדיין לא תורגם (כמו ברוסית).
 - נבדק מול עותק זמני של השרת (פורט 8777): טעינה, עריכה, שמירה וניקוי טופס, ושדות הרוסית והערבית לא נפגעו.
 - נדרשת הפעלה מחדש של שרת הניהול.
+
+### 2026-12-13 (later): sh_er_stretch_table
+- הניסוח העברי של `sh_er_stretch_table` שונה (אמה על השולחן, מרפק ב-90 מעלות, כיפוף הגו מתחת לקו הזרוע). הרוסית, האנגלית והערבית סונכרנו אליו ותאריך העדכון רוענן.
+- כלל עבודה: כשמשנים ניסוח עברי של תרגיל, מסנכרנים גם `instructions_ru`, `instructions_en` ו-`instructions_ar` (ושמות ומינונים במידת הצורך).
