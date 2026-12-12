@@ -671,3 +671,13 @@ Decisions made with the user (physiotherapist), applied to the data:
 - Print size option wording: "גדול (נגיש)"; settings summary shows "גדול".
 - Full exercise name in `title` tooltips on selected cards; region accent colours (shoulder/knee/lumbar/wrist) slightly muted via the `:root` region variables (print does not use them).
 - Print output re-verified pixel-identical (HE + RU).
+
+## Update 2026-12-12 - shared templates + new exercises (library now 121)
+
+- **Shared sheet templates**: `templates.json` = `[{ id, name_he, items:[{ id, sets?, reps?, frequency?, intensity? }], free_text?, updated_at }]`. Only values that differ from the library defaults are stored (so later default edits still flow in). The public site only reads them (picker "טען תבנית מוכנה…" above the sheet list; confirms before replacing a non-empty sheet; skips exercises that no longer exist and says so).
+- **Creation is admin-only**: the local admin server serves the real builder at `/builder?admin=1` (button "תבניות" in admin.html). In that mode the builder shows "שמור כתבנית משותפת" (create, or replace by same name) and "מחק תבנית"; it POSTs to `/api/template` and `/api/template/delete` (same auth + same-origin guard as the other routes) and offers to publish. `templates.json` is part of `/api/publish`. The admin server must be restarted to pick this up. Verified end to end against a throwaway copy of the server.
+- Seed templates: תנועתיות כתף פסיבית (pendulum, assisted flexion, abduction table slide, HBB, ER table stretch), קרסול - מתיחות, טווח וחיזוק, שיקום ברך ראשוני (prone passive extension, band-assisted flexion, quad sets, ASLR, sit-to-stand).
+- New exercises: sh_abduction_table_slide (lead) + sh_abduction_stick (variant), knee_active_slr (ASLR), sh_er_stretch_table, sh_ir_band (internal rotation with band, split out of a two-panel image that mixed IR and ER; sh_er_band image now shows only the ER panel). Naming follows the existing "אקטיבי-נעזר" convention.
+- Variant reorganisation: sh_er_stretch_table is now the lead of the passive ER stretch group; shoulder_er_stretch and sh_er_passive_stretch_dumbbell are its variants.
+- Images: ankle_tandem_stance replaced with a style-consistent image; cervical_flexion.png lost its black frame (scan of all images found no other framed image). Originals are in the user's OneDrive backup folder (`*_OLD*`).
+- Known gaps: none of the templates is clinical advice; passive shoulder abduction is covered by the two new "אקטיבי-נעזר" exercises.
