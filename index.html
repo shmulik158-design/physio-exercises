@@ -529,11 +529,11 @@
     body.patient-view #print-sheet{
       display:block; max-width:640px; margin:0 auto; padding:18px 16px 40px; color:var(--ink); line-height:1.5;
       font-family:'Assistant',system-ui,sans-serif;
-      --p-text:16px; --p-dose:21px; --p-small:13.5px; --p-num:24px; --p-thumb:min(100%, 300px);
+      --p-text:16px; --p-dose:21px; --p-small:13.5px; --p-num:24px; --p-thumb:40%;
     }
     body.patient-view #print-sheet:lang(ru), body.patient-view #print-sheet:lang(en){font-family:'Source Sans 3','Assistant',system-ui,sans-serif;}
     body.patient-view #print-sheet:lang(ar){font-family:'Noto Sans Arabic','Assistant',system-ui,sans-serif;}
-    body.patient-view #print-sheet.large{--p-text:19px; --p-dose:25px; --p-small:15.5px; --p-num:28px;}
+    body.patient-view #print-sheet.large{--p-text:19px; --p-dose:25px; --p-small:15.5px; --p-num:28px; --p-thumb:46%;}
     body.patient-view #print-sheet h1, body.patient-view #print-sheet h3{font-family:inherit;}
     body.patient-view .p-header{border-bottom:2px solid var(--teal); padding-bottom:10px; margin-bottom:6px;}
     body.patient-view .p-header h1{font-size:24px; font-weight:700; color:var(--ink); margin-bottom:6px;}
@@ -544,15 +544,22 @@
     body.patient-view .p-view-note{
       font-size:var(--p-small); color:var(--ink); background:#F3F1E8; border-radius:6px; padding:8px 10px; margin:12px 0 0;
     }
-    body.patient-view .p-exercise{
-      display:grid; grid-template-columns:calc(var(--p-num) * 1.4) 1fr; gap:10px 10px; align-items:start;
-      border-bottom:1px solid rgba(30,43,41,.14); padding:18px 0;
+    /* Compact: number and picture side by side at the start, dose beside them, instructions wrap under the picture. */
+    body.patient-view .p-exercise{display:flow-root; border-bottom:1px solid rgba(30,43,41,.14); padding:14px 0;}
+    body.patient-view .p-num{
+      float:left; min-width:calc(var(--p-num) * 1.1); margin-right:6px;
+      font-size:var(--p-num); font-weight:300; color:var(--ink-soft); line-height:1.1; font-variant-numeric:tabular-nums;
     }
-    body.patient-view .p-exercise > :nth-child(n+2){grid-column:2;}
-    body.patient-view .p-num{font-size:var(--p-num); font-weight:300; color:var(--ink-soft); line-height:1.1; font-variant-numeric:tabular-nums;}
     body.patient-view .p-thumb{
-      width:var(--p-thumb); aspect-ratio:1; overflow:hidden; border:1px solid rgba(30,43,41,.12); border-radius:4px; background:#fff;
+      float:left; width:var(--p-thumb); aspect-ratio:1; margin:0 12px 8px 0;
+      overflow:hidden; border:1px solid rgba(30,43,41,.12); border-radius:4px; background:#fff;
     }
+    /* float:inline-start is too new for older phones: set the side from the sheet direction instead. */
+    body.patient-view #print-sheet[dir=rtl] .p-num, body.patient-view #print-sheet[dir=rtl] .p-thumb{float:right;}
+    body.patient-view #print-sheet[dir=rtl] .p-num{margin-right:0; margin-left:6px;}
+    body.patient-view #print-sheet[dir=rtl] .p-thumb{margin:0 0 8px 12px;}
+    body.patient-view .p-notes{display:flow-root;} /* keeps its side border beside the picture, not under it */
+    body.patient-view .p-instructions{clear:both;} /* full width under the picture: never a sentence that jumps from a narrow column to a wide one */
     body.patient-view .p-thumb img, body.patient-view .p-thumb svg{width:100%; height:100%; object-fit:contain; display:block;}
     body.patient-view .p-exercise h3{font-size:calc(var(--p-text) * 1.2); font-weight:700; margin-bottom:3px;}
     body.patient-view .p-region{font-size:var(--p-small); color:var(--ink-soft); margin-bottom:4px;}
