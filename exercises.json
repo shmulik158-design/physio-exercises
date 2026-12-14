@@ -2579,5 +2579,26 @@
     "default_reps_ar": "8–12 تكرارات لكل جانب",
     "default_frequency": "יום כן יום לא",
     "updated_at": "2026-12-12"
+  },
+  {
+    "id": "ankle_mob_df_band",
+    "name_he": "מוביליזציה לקרסול עם גומיה",
+    "region": "ankle",
+    "equipment": "resistance band",
+    "image_file": "ankle_mob_df_band.png",
+    "default_sets": "3",
+    "default_reps": "10 חזרות",
+    "instructions_he": "בתנוחת חצי כריעה, למקם גומיה או רצועה על מפרק הקרסול ברגל הקדמית, נמוך ככל הניתן, מתחת לבליטות הקרסול. לקבע את הגומיה מאחור לרהיט כבד כך שהגומיה תמשוך לאחור את הקרסול. להישען קדימה כך שהברך הקדמית נעה מעבר לקו האצבעות ככל הניתן. יש להקפיד שהעקב יישאר צמוד לרצפה. לבצע בטווח נינוח וללא הופעת כאב חד, מבלי לעצור את הנשימה.",
+    "name_ru": "Мобилизация голеностопа с резинкой",
+    "instructions_ru": "Встаньте на одно колено, другая нога впереди. Наденьте резинку или ремень на голеностопный сустав передней ноги, как можно ниже, под выступающими косточками лодыжки. Закрепите резинку сзади за тяжёлую мебель так, чтобы она тянула голеностоп назад. Наклонитесь вперёд так, чтобы переднее колено продвинулось за линию пальцев как можно дальше. Следите, чтобы пятка оставалась прижатой к полу. Выполняйте в комфортном диапазоне, без появления резкой боли и не задерживая дыхание.",
+    "default_reps_ru": "10 повторений",
+    "name_en": "Ankle Mobilization with Band",
+    "instructions_en": "Kneel on one knee with the other foot in front (half-kneeling). Place a band or strap around the ankle of the front leg, as low as possible, below the ankle bones. Anchor the band behind you to a heavy piece of furniture so that it pulls the ankle backward. Lean forward so that the front knee moves past the line of the toes as far as possible. Make sure the heel stays flat on the floor. Perform within a comfortable range, without the onset of sharp pain, and without holding your breath.",
+    "default_reps_en": "10 repetitions",
+    "name_ar": "تحريك الكاحل بشريط مطاطي",
+    "instructions_ar": "اجثُ على ركبة واحدة والقدم الأخرى أمامك (وضعية نصف الجثو). ضع شريطاً مطاطياً أو حزاماً حول مفصل الكاحل في الساق الأمامية، في أدنى موضع ممكن، تحت عظمتي الكاحل البارزتين. ثبّت الشريط خلفك بقطعة أثاث ثقيلة بحيث يسحب الكاحل إلى الخلف. مِل إلى الأمام بحيث تتقدم الركبة الأمامية إلى ما بعد خط أصابع القدم قدر الإمكان. احرص على أن يبقى الكعب ملاصقاً للأرض. نفّذ التمرين ضمن مدى مريح ودون ظهور ألم حاد، ودون حبس النفس.",
+    "default_reps_ar": "10 تكرارات",
+    "default_frequency": "1-2 פעמים ביום",
+    "updated_at": "2026-12-14"
   }
 ]
