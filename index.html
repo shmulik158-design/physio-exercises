@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>בונה דפי תרגילים</title>
+<meta name="description" content="תוכנית תרגילים אישית מהפיזיותרפיסט/ית">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="בונה דפי תרגילים">
+<meta property="og:title" content="תוכנית תרגילים · Exercise plan">
+<meta property="og:description" content="לחצו לפתיחת הדף · Нажмите, чтобы открыть · Tap to open · اضغط للفتح">
+<meta property="og:url" content="https://shmulik158-design.github.io/physio-exercises/">
+<meta property="og:image" content="https://shmulik158-design.github.io/physio-exercises/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="תוכנית תרגילים">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;500;600;700&family=Roboto+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +40,7 @@
     /* Screen-only UI tokens (Phase 1 polish). The print sheet keeps reading the legacy tokens above - never alias them. */
     --ui-font:'IBM Plex Sans Hebrew','Assistant',system-ui,sans-serif;
     --ui-canvas:#F7F6F2; --ui-surface:#FFFFFF; --ui-subtle:#F1EFEA;
-    --ui-ink:#18201E; --ui-ink-2:#576360; --ui-ink-3:#889390;
+    --ui-ink:#18201E; --ui-ink-2:#576360; --ui-ink-3:#6B7673;
     --ui-accent:#1F4E46; --ui-accent-hover:#173B35; --ui-accent-tint:#EAF2F0;
     --ui-border:#E4E1DA; --ui-disabled-bg:#E9E7E1;
     --ui-r-card:12px; --ui-r-ctl:8px; --ui-r-tag:6px;
@@ -441,6 +452,13 @@
   .b-scroll input, .b-scroll select, .b-scroll textarea{max-width:100%; min-width:0;}
   .b-foot{flex-shrink:0; background:#FFFFFF; border-top:1px solid #E4E1DA; padding:12px 16px 12px calc(16px + var(--sbw, 0px));}
   .print-btn.needs-therapist{background:var(--ui-accent);}
+  .share-btn{
+    width:100%; margin-top:8px; background:#fff; color:var(--ui-accent); border:1px solid var(--ui-accent);
+    padding:10px; border-radius:var(--ui-r-ctl); font-size:var(--text-sm); font-weight:600; cursor:pointer; font-family:var(--ui-font);
+    display:flex; align-items:center; justify-content:center; gap:var(--sp-2); transition:background .15s ease;
+  }
+  .share-btn:disabled{border-color:var(--ui-border); color:var(--ui-ink-3); cursor:default;}
+  .share-btn:not(:disabled):hover{background:var(--ui-accent-tint);}
   .free-text > summary{
     display:flex; align-items:center; gap:6px; cursor:pointer; list-style:none;
     font-size:var(--text-xs); color:var(--ui-ink-2);
@@ -487,6 +505,8 @@
   .tpl-msg{font-size:var(--text-xs); color:#A85A28;}
   .tpl-msg[hidden], .tpl-row[hidden]{display:none;}
   .app-bar-end{display:flex; align-items:center; gap:var(--sp-3);}
+  .copy-mark{font-size:var(--text-xs); color:var(--ui-ink-3);}
+  @media (max-width:600px){ .copy-mark{display:none;} }
   .info-btn{
     width:28px; height:28px; border-radius:50%; border:1px solid var(--ui-border); background:var(--ui-surface);
     color:var(--ui-ink-2); font-family:var(--ui-font); font-size:var(--text-sm); font-weight:600; cursor:pointer;
@@ -666,12 +686,14 @@
     <h1>בונה דפי תרגילים</h1>
   </div>
   <div class="app-bar-end">
+    <span class="copy-mark">© 2026 שמואל הימן</span>
     <button type="button" class="info-btn" id="infoBtn" aria-label="מידע והבהרות" title="מידע והבהרות">?</button>
   </div>
 </header>
 <dialog id="infoDialog" class="info-dialog" aria-labelledby="infoTitle">
   <h3 id="infoTitle">מידע והבהרות</h3>
   <p>השימוש בפלטפורמה ובתוכן שבה הוא באחריות המטפל/ת המשתמש/ת בלבד. תיעוד התוכנית שנמסרה לכל מטופל/ת נותר באחריות המטפל/ת המטפל/ת, בהתאם לחובותיו/ה המקצועיות הרגילות — הכלי אינו מהווה תחליף לתיעוד קליני.</p>
+  <p>© 2026 שמואל הימן. כל הזכויות שמורות. הטקסטים, התרגומים והאיורים באתר מוגשים לשימוש מטפלים ומטופלים לצורך הכנת תוכניות תרגול והדפסתן. אין להעתיק, לשכפל או להפיץ את התוכן, כולו או חלקו, לרבות בהעתקה אוטומטית, ואין לעשות בו שימוש מסחרי ללא אישור בכתב.</p>
   <p><a href="mailto:shmulik158@gmail.com?subject=%D7%94%D7%A2%D7%A8%D7%94%20%D7%9C%D7%91%D7%95%D7%A0%D7%94%20%D7%93%D7%A4%D7%99%20%D7%AA%D7%A8%D7%92%D7%99%D7%9C%D7%99%D7%9D">שלחו הערה, בקשה או תרגיל שלא מתאים</a></p>
   <form method="dialog"><button class="info-close">סגירה</button></form>
 </dialog>
@@ -686,12 +708,12 @@
           <circle cx="7" cy="7" r="4.5"/>
           <line x1="10.5" y1="10.5" x2="14" y2="14"/>
         </svg>
-        <input id="search" type="text" placeholder="חיפוש תרגיל...">
+        <input id="search" type="text" placeholder="חיפוש תרגיל..." aria-label="חיפוש תרגיל">
       </div>
-      <select id="regionFilter">
+      <select id="regionFilter" aria-label="סינון לפי אזור">
         <option value="">כל האזורים</option>
       </select>
-      <select id="equipmentFilter">
+      <select id="equipmentFilter" aria-label="סינון לפי ציוד">
         <option value="">כל הציוד</option>
         <option value="none">ללא ציוד</option>
         <option value="any">עם ציוד</option>
@@ -804,6 +826,10 @@
       </svg>
         <span id="printBtnLabel">הפק דף להדפסה</span>
       </button>
+      <button type="button" class="share-btn" id="shareBtn" disabled>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 0 0-6.5 11.2L2.5 17.5l3.9-1a7.5 7.5 0 1 0 3.6-14z"/></svg>
+        <span>שלח קישור בוואטסאפ</span>
+      </button>
     </div>
   </aside>
 
@@ -887,6 +913,7 @@ const PRINT_STRINGS = {
     dose: (sets, reps) => `${sets} סטים × ${reps}`,
     freq: f => `תדירות: ${f}`,
     footerCount: n => `${n} תרגילים`,
+    shareText: "דף התרגילים שלך:", // WhatsApp message above the link
     footerBrand: "בונה דפי תרגילים",
     disclaimer: "התמונות להמחשה בלבד — יש לבצע את התרגיל לפי הנחיית הפיזיותרפיסט/ית בלבד.",
     instructionsPending: null, // n/a — Hebrew is the source language, never "pending"
@@ -903,6 +930,7 @@ const PRINT_STRINGS = {
     freq: f => `Частота: ${f}`,
     disclaimer: "Изображения предназначены только для иллюстрации — выполняйте упражнение строго по указаниям вашего физиотерапевта.",
     footerCount: n => `Упражнений: ${n}`,
+    shareText: "Ваш план упражнений:",
     footerBrand: "Конструктор упражнений",
     instructionsPending: "(перевод инструкции ещё не готов)",
     qrCaption: "Отсканируйте, чтобы открыть на телефоне", // caption under the optional phone QR
@@ -918,6 +946,7 @@ const PRINT_STRINGS = {
     freq: f => `Frequency: ${f}`,
     disclaimer: "The images are for illustration only — perform the exercise strictly as instructed by your physiotherapist.",
     footerCount: n => `${n} exercises`,
+    shareText: "Your exercise plan:",
     footerBrand: "Exercise Sheet Builder",
     instructionsPending: "(translation of the instructions is not ready yet)",
     qrCaption: "Scan to view on your phone", // caption under the optional phone QR
@@ -933,6 +962,7 @@ const PRINT_STRINGS = {
     freq: f => `عدد المرات: ${f}`,
     disclaimer: "الصور للتوضيح فقط — نفّذ التمرين وفق تعليمات أخصائي العلاج الطبيعي فقط.",
     footerCount: n => `عدد التمارين: ${n}`,
+    shareText: "برنامج التمارين الخاص بك:",
     footerBrand: "منشئ صفحات التمارين",
     instructionsPending: "(ترجمة التعليمات غير جاهزة بعد)",
     qrCaption: "امسح الرمز لعرض الصفحة على هاتفك", // caption under the optional phone QR
@@ -1245,6 +1275,7 @@ function init(){
       window.addEventListener('afterprint', () => { document.title = previousTitle; }, { once: true });
       window.print();
     });
+    document.getElementById('shareBtn').addEventListener('click', shareSheetOnWhatsApp);
     document.getElementById('copyDocBtn').addEventListener('click', async ()=>{
       const text = document.getElementById('docSummary').value;
       const confirm = document.getElementById('copyConfirm');
@@ -1489,6 +1520,7 @@ function updatePrintButtonState(){
   const btn = document.getElementById('printBtn');
   // Only "no exercises" disables the button; a missing therapist name is handled on click (opens the settings).
   btn.disabled = !hasExercises;
+  document.getElementById('shareBtn').disabled = !hasExercises;
   btn.classList.toggle('needs-therapist', hasExercises && !hasTherapist);
   btn.title = !hasExercises ? 'בחר לפחות תרגיל אחד' : (!hasTherapist ? 'הזן שם מטפל/ת לפני ההדפסה' : '');
   document.getElementById('printBtnLabel').textContent = hasExercises ? `הפק דף להדפסה (${sheet.length})` : 'הפק דף להדפסה';
@@ -1603,20 +1635,20 @@ function renderSheet(){
       <div class="dosage">
         <div class="field field-sets">
           <label>סטים</label>
-          <input type="text" class="sets-input" value="${s.sets}">
+          <input type="text" class="sets-input" value="${s.sets}" aria-label="סטים: ${escapeAttr(s.ex.name_he)}">
         </div>
         <div class="field field-reps">
           <label>חזרות / זמן</label>
-          <input type="text" class="reps-input" value="${s.reps}">
+          <input type="text" class="reps-input" value="${s.reps}" aria-label="חזרות או זמן: ${escapeAttr(s.ex.name_he)}">
         </div>
         <div class="field field-freq">
           <label>תדירות</label>
-          <input type="text" class="freq-input" list="freqSuggestions" value="${escapeAttr(s.frequency)}">
+          <input type="text" class="freq-input" list="freqSuggestions" value="${escapeAttr(s.frequency)}" aria-label="תדירות: ${escapeAttr(s.ex.name_he)}">
         </div>
       </div>
       <div class="note-field" ${(s.noteOpen || String(s.intensity||'').trim()) ? '' : 'hidden'}>
         <label>הערות מטפל</label>
-        <input type="text" class="intensity-input" value="${escapeAttr(s.intensity)}">
+        <input type="text" class="intensity-input" value="${escapeAttr(s.intensity)}" aria-label="הערות מטפל: ${escapeAttr(s.ex.name_he)}">
         ${QUICK_NOTES.length ? `
         <select class="quick-note-picker" aria-label="הוסף הערה שמורה">
           <option value="">+ הוסף הערה שמורה…</option>
@@ -1631,7 +1663,7 @@ function renderSheet(){
           <span>עריכת הנחיית ביצוע</span>
           <span class="edited-dot" title="ההנחיה נערכה" ${s.instructions===resolveDefaultInstructions(s.ex)?'style="display:none;"':''}>●</span>
         </summary>
-        <textarea class="instructions-input" rows="4">${s.instructions}</textarea>
+        <textarea class="instructions-input" rows="4" aria-label="הנחיית ביצוע: ${escapeAttr(s.ex.name_he)}">${s.instructions}</textarea>
         <button type="button" class="reset-instructions">אפס לברירת מחדל</button>
       </details>
       </div>
@@ -1834,6 +1866,34 @@ async function buildSheetLink(){
     if (url.length <= QR_MAX_URL) return { url, dropped };
   }
   return null;
+}
+
+// WhatsApp: the same phone-view link as the QR, but uncompressed (opens on any phone) and allowed to be much longer,
+// so edited instructions and the closing note normally go in too. Built synchronously: a window opened after an
+// await can be blocked as a popup on phones. The patient name is never in the link.
+const SHARE_MAX_URL = 6000;
+function buildShareLink(){
+  const hasEdited = sheet.some(s => s.instructions !== resolveDefaultInstructions(s.ex));
+  const hasFree = document.getElementById('freeText').value.trim() !== '';
+  for (const [withInstructions, withFreeText] of [[true, true], [false, true], [false, false]]){
+    const dropped = { instructions: hasEdited && !withInstructions, freeText: hasFree && !withFreeText };
+    const p = sheetPayload(withInstructions, withFreeText);
+    if (dropped.instructions || dropped.freeText) p.c = 1;
+    const url = PUBLIC_URL + '#p1.' + toB64url(new TextEncoder().encode(JSON.stringify(p)));
+    if (url.length <= SHARE_MAX_URL) return { url, dropped };
+  }
+  return null;
+}
+function shareSheetOnWhatsApp(){
+  if (!document.getElementById('therapistName').value.trim()) { flagTherapistMissing(); return; }
+  const notice = document.getElementById('qrNotice');
+  const say = msg => { notice.textContent = msg || ''; notice.hidden = !msg; };
+  const link = buildShareLink();
+  if (!link) return say('הדף ארוך מדי לשליחה כקישור. אפשר לפצל לשני דפים.');
+  const left = [link.dropped.instructions && 'ההוראות שערכת ידנית', link.dropped.freeText && 'ההערות בתחתית הדף'].filter(Boolean);
+  say(left.length ? `הקישור שנשלח לא כולל את ${left.join(' ואת ')}, כי הן ארוכות מדי.` : '');
+  const text = PRINT_STRINGS[document.getElementById('printLanguage').value].shareText + '\n' + link.url;
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
 }
 
 function qrSvg(text){
