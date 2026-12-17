@@ -59,8 +59,8 @@
 
 ## 3. מצב נוכחי (נכון ל-2026-12-13)
 
-- **122 תרגילים**, 122 תמונות PNG. 27 אגדי וריאציות הכוללים 42 וריאציות (ראו `variant_of`).
-- אזורים: ירך 27, ברך 22, כתף 22, קרסול 15, גב תחתון 10, צוואר 10, גב עליון 5, ליבה 5, שורש כף יד 5.
+- **128 תרגילים**, 128 תמונות PNG. 28 אגדי וריאציות הכוללים 44 וריאציות (ראו `variant_of`).
+- אזורים: ירך 27, כתף 25, ברך 23, קרסול 17, גב תחתון 10, צוואר 10, גב עליון 5, ליבה 5, שורש כף יד 5, מרפק 1.
 - ציוד: ללא 47, גומיה 24, כיסא 23, קיר 9, משקולת 8, חדר כושר 5, כרית 3, מקל 2.
 - **ארבע שפות הדפסה**: עברית, רוסית, אנגלית, ערבית. לכל 121 התרגילים יש שם, הוראות ומינון בכל השפות (נבדק). 4 הערות מהירות ופסקה שמורה אחת מתורגמות לכולן.
 - 3 תבניות משותפות ב-`templates.json` (המשתמש עורך אותן בעצמו, התוכן שם הוא האמת ולא המסמך הזה).
@@ -108,7 +108,7 @@
 `id`, `name_he`, `region`, `equipment`, `image_file`, `default_sets`, `default_reps`, `instructions_he`, `name_ru`, `instructions_ru`, `name_en`, `instructions_en`, `name_ar`, `instructions_ar`, `default_reps_ru`, `default_reps_en`, `default_reps_ar`, `default_frequency` (אופציונלי), `variant_of` (אופציונלי), `updated_at` (`YYYY-MM-DD`).
 
 - `id`: `^[a-z0-9_]+$`, ייחודי, גם שם קובץ התמונה (`image_file` = `<id>.png`). **id לא משתנה כשהתרגיל עובר אזור או שם** (לדוגמה `hip_sit_to_stand` נמצא באזור `knee`).
-- `region` מתוך: `shoulder, cervical, thoracic, lumbar, hip, knee, ankle, wrist, core` (תוויות: כתף, צוואר, גב עליון, גב תחתון, ירך, ברך, קרסול, שורש כף יד, ליבה).
+- `region` מתוך: `shoulder, cervical, thoracic, lumbar, hip, knee, ankle, elbow, wrist, core` (תוויות: כתף, צוואר, גב עליון, גב תחתון, ירך, ברך, קרסול, מרפק, שורש כף יד, ליבה). `elbow` נוסף ב-2026-12-17; אזור חדש דורש: `REGIONS` ב-`admin-server.js`, ארבע טבלאות `REGION_LABELS*`, צבע `--<region>` ואייקון ב-`placeholderSVG` ב-`index.html`, ותווית וצבע ב-`admin.html`.
 - `equipment` מתוך: `none, resistance band, chair, wall, small ball, dumbbell, stick, gym, cushion`. `gym` = חדר כושר (ערך כללי, בלי פירוט מכשירים); `cushion` = כרית/מגבת. אין כרגע תרגיל עם `small ball`.
 - `default_sets` ו-`default_reps` הם מחרוזות חופשיות בעברית (לדוגמה "8-12 חזרות לכל רגל", "20 שניות לכל צד (או 3 × 40 שניות)").
 - `instructions_he` = `"TODO"` פירושו "טרם נכתב" (לא מוצג למטפל). כרגע אין כאלה.

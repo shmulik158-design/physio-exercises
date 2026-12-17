@@ -34,6 +34,7 @@
     --hip:#4D7C8A;
     --knee:#BFA24E;
     --ankle:#5B8266;
+    --elbow:#A2786E;
     --wrist:#9A7358;
     --core:#5D6D7E;
 
@@ -883,21 +884,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
 const REGION_LABELS = {
   shoulder:"כתף", cervical:"צוואר", thoracic:"גב עליון",
-  lumbar:"גב תחתון", hip:"ירך", knee:"ברך", ankle:"קרסול", wrist:"שורש כף יד", core:"ליבה"
+  lumbar:"גב תחתון", hip:"ירך", knee:"ברך", ankle:"קרסול", elbow:"מרפק", wrist:"שורש כף יד", core:"ליבה"
 };
 
 // Print-only Russian layer. Screen UI stays Hebrew — this exists purely for buildPrintSheet().
 const REGION_LABELS_RU = {
   shoulder:"Плечо", cervical:"Шея", thoracic:"Верхняя часть спины",
-  lumbar:"Поясница", hip:"Бедро", knee:"Колено", ankle:"Голеностоп", wrist:"Запястье", core:"Кор"
+  lumbar:"Поясница", hip:"Бедро", knee:"Колено", ankle:"Голеностоп", elbow:"Локоть", wrist:"Запястье", core:"Кор"
 };
 const REGION_LABELS_EN = {
   shoulder:"Shoulder", cervical:"Neck", thoracic:"Upper back",
-  lumbar:"Lower back", hip:"Hip", knee:"Knee", ankle:"Ankle", wrist:"Wrist", core:"Core"
+  lumbar:"Lower back", hip:"Hip", knee:"Knee", ankle:"Ankle", elbow:"Elbow", wrist:"Wrist", core:"Core"
 };
 const REGION_LABELS_AR = {
   shoulder:"الكتف", cervical:"الرقبة", thoracic:"أعلى الظهر",
-  lumbar:"أسفل الظهر", hip:"الورك", knee:"الركبة", ankle:"الكاحل", wrist:"المعصم", core:"عضلات الجذع"
+  lumbar:"أسفل الظهر", hip:"الورك", knee:"الركبة", ankle:"الكاحل", elbow:"المرفق", wrist:"المعصم", core:"عضلات الجذع"
 };
 const REGION_LABELS_BY_LANG = { he: REGION_LABELS, ru: REGION_LABELS_RU, en: REGION_LABELS_EN, ar: REGION_LABELS_AR };
 // Languages whose sheet reads right-to-left, and the locale used for the printed date.
@@ -981,6 +982,7 @@ function placeholderSVG(region){
     hip:`<circle cx="50" cy="16" r="8"/><line x1="50" y1="24" x2="50" y2="55"/><line x1="50" y1="30" x2="32" y2="42"/><line x1="50" y1="30" x2="68" y2="42"/><line x1="50" y1="55" x2="30" y2="70"/><line x1="30" y1="70" x2="30" y2="92"/><line x1="50" y1="55" x2="62" y2="92"/>`,
     knee:`<circle cx="50" cy="14" r="8"/><line x1="50" y1="22" x2="50" y2="50"/><line x1="50" y1="28" x2="34" y2="38"/><line x1="50" y1="28" x2="66" y2="38"/><line x1="50" y1="50" x2="42" y2="70"/><line x1="42" y1="70" x2="55" y2="92"/><line x1="50" y1="50" x2="58" y2="72"/><line x1="58" y1="72" x2="58" y2="92"/>`,
     ankle:`<circle cx="50" cy="14" r="8"/><line x1="50" y1="22" x2="50" y2="55"/><line x1="50" y1="28" x2="35" y2="40"/><line x1="50" y1="28" x2="65" y2="40"/><line x1="50" y1="55" x2="42" y2="85"/><line x1="42" y1="85" x2="58" y2="90"/><line x1="50" y1="55" x2="60" y2="85"/>`,
+    elbow:`<circle cx="50" cy="18" r="8"/><line x1="50" y1="26" x2="50" y2="60"/><line x1="50" y1="32" x2="34" y2="50"/><line x1="34" y1="50" x2="22" y2="38"/><line x1="50" y1="32" x2="72" y2="48"/><line x1="50" y1="60" x2="38" y2="90"/><line x1="50" y1="60" x2="62" y2="90"/>`,
     wrist:`<circle cx="50" cy="18" r="8"/><line x1="50" y1="26" x2="50" y2="60"/><line x1="50" y1="32" x2="28" y2="48"/><line x1="28" y1="48" x2="20" y2="46"/><line x1="50" y1="32" x2="72" y2="48"/><line x1="50" y1="60" x2="38" y2="90"/><line x1="50" y1="60" x2="62" y2="90"/>`
   };
   return `<svg viewBox="0 0 100 100" fill="none" stroke="#1E2B29" stroke-width="3.2" stroke-linecap="round">${icons[region]||icons.shoulder}</svg>`;
